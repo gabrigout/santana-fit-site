@@ -28,7 +28,8 @@
     filtros.forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); aplicar(a.getAttribute("data-filtro")); });
     });
-    aplicar("Todos");
+    var inicial = new URLSearchParams(location.search).get("cat");
+    aplicar(inicial && Array.prototype.some.call(filtros, function (a) { return a.getAttribute("data-filtro") === inicial; }) ? inicial : "Todos");
   }
 
   // Produto: preenche a página com o item escolhido na URL (?p=...)
