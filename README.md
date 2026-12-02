@@ -22,6 +22,7 @@ Em vez de carrinho de compras, cada produto tem o botão **Comprar pelo WhatsApp
 - **Produtos:** ficam em `assets/js/produtos.js` (nome, categoria, foto e descrição). Para adicionar ou trocar uma peça, edite a lista e coloque a foto em `assets/img/produtos/`.
 - **Cores da marca:** variáveis no início de `assets/css/custom.css` (preto, dourado e off-white).
 - **WhatsApp:** número e mensagem em `assets/js/produtos.js` e nos botões das páginas.
+- **Modo demonstração:** com `demonstracao: true` em `assets/js/produtos.js`, o site mostra preços, tamanhos, cores, endereço, e-mail e depoimentos **de exemplo**, com uma faixa de aviso no topo. Ao receber os dados reais, troque os valores e mude para `false`.
 
 ## Estrutura
 ```
@@ -51,8 +52,7 @@ HTML, CSS, JavaScript simples e Bootstrap 5.3.9. Base visual: template gratuito 
 
 ## Roteiro
 - [ ] Trocar as fotos provisórias pelas originais da loja
-- [ ] Informar preços, tamanhos e cores de cada produto
-- [ ] Adicionar depoimentos reais de clientes
+- [ ] Trocar os dados de exemplo (preços, tamanhos, cores, endereço, e-mail, depoimentos) pelos reais e desligar o modo demonstração
 - [ ] Publicar com GitHub Pages e domínio próprio
 - [ ] Meta tags para compartilhamento em redes sociais
 - [ ] Otimizar imagens (WebP) e remover arquivos não usados do template

@@ -3,6 +3,16 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.3.0] - 2026-12-02
+
+### Adicionado
+- Modo demonstração (`demonstracao: true` em `assets/js/produtos.js`), com faixa de aviso no topo.
+- Dados de exemplo para apresentar o site: preços, tamanhos, cores, endereço, e-mail, forma de pagamento e depoimentos.
+- Seção de depoimentos na página inicial, exibida só quando há depoimentos ativos.
+
+### Alterado
+- Produtos com nomes e descrições novos (Conjunto Belém, Macacão Pantalona Noir, etc.).
+
 ## [0.2.0] - 2026-12-02
 
 ### Adicionado
