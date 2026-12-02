@@ -1,65 +1,106 @@
+<div align="center">
+
+<img src="assets/img/logo.webp" alt="Logo Santana Fit" width="96">
+
 # Santana Fit
 
-![HTML](https://img.shields.io/badge/HTML5-e34f26?logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572b6?logo=css3&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952b3?logo=bootstrap&logoColor=white)
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-lightgrey)
+**Loja online de moda fitness feminina de Belém-PA.**<br>
+Catálogo com 26 produtos reais, preço de atacado automático, sacola e pedido pronto pelo WhatsApp.
 
-Site da **Santana Fit**, loja de moda fitness feminina de Belém-PA (varejo e atacado). Trabalho real para uma cliente, feito para o meu portfólio.
+[**Ver o site no ar →**](https://santana-fit-site.santanafit.workers.dev)
 
-A cliente monta a **sacola**, preenche nome, entrega e forma de pagamento em **Finalizar compra**, e o pedido completo (itens, tamanhos, total, preço de atacado e acréscimo do cartão) chega pronto no **WhatsApp** da loja. Não precisa de servidor nem de plataforma paga. Cada produto também tem o botão **Comprar pelo WhatsApp** direto.
+![HTML5](https://img.shields.io/badge/HTML5-e34f26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572b6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?logo=javascript&logoColor=black)
+![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-7952b3?logo=bootstrap&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white)
+![Status](https://img.shields.io/badge/status-em%20produção-c8a35a)
 
-## Páginas
-| Página | Arquivo | O que tem |
-|---|---|---|
-| Início | `index.html` | Carrossel, categorias e destaques |
-| Coleção | `shop.html` | 26 produtos com filtro por categoria |
-| Produto | `shop-single.html?p=...` | Galeria, preço, atacado, tamanho, tecido, sacola e WhatsApp |
-| Finalizar compra | `sacola.html` | Sacola, dados, entrega, pagamento e envio do pedido pelo WhatsApp |
-| Sobre | `about.html` | A loja, como atendemos, horários e política de troca |
-| Contato | `contact limpo.html` | WhatsApp, Instagram, local e horários |
+<img src="docs/prints/inicio.webp" alt="Página inicial da Santana Fit" width="100%">
+
+</div>
+
+## Sobre o projeto
+
+A Santana Fit vendia pelo Instagram e por uma loja genérica com pouca identidade. Este site foi feito para dar à marca uma vitrine própria: visual preto e dourado tirado da logo, catálogo organizado por categoria e uma compra que termina onde a loja já atende, no WhatsApp.
+
+É um trabalho real para uma cliente e faz parte do meu portfólio.
+
+## Destaques
+
+- **Catálogo real**: 26 produtos importados da loja anterior, com preço de varejo e de atacado, tamanho, tecido e galeria de fotos.
+- **Atacado automático**: a partir de 3 peças (podendo misturar o catálogo) a sacola aplica o preço de atacado e mostra quanto a cliente economizou.
+- **Sacola e Finalizar compra**: a cliente escolhe as peças, preenche os dados e o pedido completo chega pronto no WhatsApp da loja.
+- **Filtro por categoria** e links diretos (`shop.html?cat=Perfumaria`).
+- **Identidade visual própria**: Cormorant Garamond nos títulos, Montserrat no texto, paleta preta, dourado champanhe e off-white.
+- **Feito para o celular**: a maior parte das clientes chega pelo Instagram, então tudo foi pensado primeiro para a tela pequena.
+- **Sem banco de dados nem servidor caro**: site estático publicado no Cloudflare.
+
+## Telas
+
+| Coleção | Produto |
+|---|---|
+| <img src="docs/prints/colecao.webp" alt="Coleção com filtro por categoria"> | <img src="docs/prints/produto.webp" alt="Página de produto com galeria e preço de atacado"> |
+
+| Finalizar compra | No celular |
+|---|---|
+| <img src="docs/prints/sacola.webp" alt="Sacola com preço de atacado aplicado"> | <img src="docs/prints/celular-inicio.webp" alt="Início no celular" width="32%"> <img src="docs/prints/celular-colecao.webp" alt="Coleção no celular" width="32%"> <img src="docs/prints/celular-produto.webp" alt="Produto no celular" width="32%"> |
+
+## Tecnologias
+
+| | |
+|---|---|
+| **Front-end** | HTML, CSS e JavaScript sem etapa de build |
+| **Layout** | Bootstrap 5.3.9 sobre o template [Zay Shop](https://templatemo.com/tm-559-zay-shop) (TemplateMo), totalmente repaginado |
+| **Fontes** | Cormorant Garamond e Montserrat (Google Fonts) |
+| **Hospedagem** | Cloudflare Workers, com deploy automático a cada push na `main` |
 
 ## Como funciona
-- **Produtos:** ficam em `assets/js/produtos.js` (nome, categoria, preço de varejo e de atacado, tamanhos, tecido, descrição e fotos), importados da loja Offstore da Santana Fit. Para adicionar ou trocar uma peça, edite a lista e coloque a foto em `assets/img/produtos/`.
-- **Visual:** cores e fontes em variáveis no início de `assets/css/custom.css` (preto, dourado champanhe e off-white; Cormorant Garamond e Montserrat).
-- **WhatsApp:** número e mensagem em `assets/js/produtos.js` e nos botões das páginas.
-- **Sacola:** `assets/js/sacola.js`. Atacado a partir de 3 peças (pode misturar), +10% no crédito e +5% no débito, configurados em `produtos.js`. A sacola fica só no navegador da cliente.
-- **Modo demonstração:** com `demonstracao: true` em `assets/js/produtos.js`, o site mostra endereço, e-mail e depoimentos **de exemplo**, com uma faixa de aviso no topo. Ao receber os dados reais, troque os valores e mude para `false`.
+
+- **Produtos**: `assets/js/produtos.js` guarda nome, categoria, preços, tamanhos, tecido, descrição e fotos. Editou ali, o site inteiro muda.
+- **Páginas**: `assets/js/loja.js` monta coleção, destaques e página de produto a partir desses dados.
+- **Sacola**: `assets/js/sacola.js` guarda os itens no navegador da cliente, calcula o atacado e monta a mensagem do WhatsApp.
+- **Visual**: cores e fontes em variáveis no topo de `assets/css/custom.css`.
+- **Modo demonstração**: com `demonstracao: true` em `produtos.js`, endereço, e-mail e depoimentos de exemplo aparecem com uma faixa de aviso.
 
 ## Estrutura
+
 ```
 .
-├── index.html, shop.html, shop-single.html, about.html, contact limpo.html
+├── index.html, shop.html, shop-single.html, about.html, contact limpo.html, sacola.html
 ├── assets/
-│   ├── css/    # bootstrap, template e custom.css (marca)
-│   ├── js/     # produtos.js (dados), loja.js (páginas) e sacola.js (sacola e pedido)
-│   ├── img/    # imagens do template e logo; fotos reais em img/produtos/
-│   └── webfonts/
-├── legado/     # primeira versão do site, feita do zero
+│   ├── css/      # Bootstrap, template e custom.css (identidade da marca)
+│   ├── js/       # produtos.js (dados), loja.js (páginas), sacola.js (sacola)
+│   └── img/      # logo e fotos dos produtos (img/produtos)
+├── docs/prints/  # imagens deste README
+├── legado/       # primeira versão do site, feita do zero
 ├── CHANGELOG.md
 └── README.md
 ```
 
-## Como rodar localmente
-Não precisa instalar nada. Abra `index.html` no navegador, ou sirva a pasta:
+## Rodar localmente
+
+Não precisa instalar nada:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Depois acesse `http://localhost:8000`. Para testar no celular, com o computador e o celular na mesma rede Wi-Fi, abra `http://IP-DO-COMPUTADOR:8000`.
-
-## Tecnologias
-HTML, CSS, JavaScript simples e Bootstrap 5.3.9. Base visual: template gratuito [Zay Shop](https://templatemo.com/tm-559-zay-shop), do TemplateMo, adaptado para a marca.
+Acesse `http://localhost:8000`. Para testar no celular, use o IP do computador na mesma rede Wi-Fi.
 
 ## Roteiro
-- [ ] Trocar os dados de exemplo (endereço, e-mail, depoimentos) pelos reais e desligar o modo demonstração
-- [ ] Publicar com GitHub Pages e domínio próprio
-- [ ] Meta tags para compartilhamento em redes sociais
-- [ ] Otimizar imagens (WebP) e remover arquivos não usados do template
+
+- [x] Site com a identidade da marca e catálogo real
+- [x] Sacola com atacado automático e pedido pelo WhatsApp
+- [ ] Pagamento online com Pix e cartão (InfinitePay) e frete calculado por bairro, em andamento no [PR #1](https://github.com/gabrigout/santana-fit-site/pull/1)
+- [ ] Painel de gestão da loja (vendas, estoque, entregas e financeiro) em [santana-fit-controle](https://github.com/gabrigout/santana-fit-controle), conectado a este site
+- [ ] Trocar os dados de demonstração pelos reais e publicar a política de privacidade
+- [ ] Domínio próprio
+
+O histórico completo de versões está no [CHANGELOG](CHANGELOG.md).
 
 ## Autor
+
 Desenvolvido por [@gabrigout](https://github.com/gabrigout).
 
----
-As imagens e a marca pertencem à Santana Fit. O template Zay Shop é de TemplateMo, com créditos mantidos no rodapé.
+<sub>A marca, a logo e as fotos dos produtos pertencem à Santana Fit. O template Zay Shop é da TemplateMo, com o crédito mantido no rodapé do site.</sub>
