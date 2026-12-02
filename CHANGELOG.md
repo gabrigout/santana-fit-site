@@ -3,6 +3,19 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Não lançado] - pagamento online
+
+### Adicionado
+- Pagamento no site com Pix ou cartão (até 12x) pelo Checkout Integrado da InfinitePay.
+- Servidor no Cloudflare Worker (`worker/index.js`) que confere preços, atacado e frete antes de gerar o link de pagamento.
+- Frete por distância da loja para 89 bairros de Belém, Icoaraci, Outeiro, Ananindeua, Marituba e Benevides (`assets/data/frete.json`); retirada na loja grátis; Mosqueiro a combinar.
+- Página Pedido (`pedido.html`), que confere o pagamento na volta e envia os dados da entrega para a loja pelo WhatsApp.
+- `wrangler.jsonc` e `.assetsignore` (arquivos internos deixam de ser publicados).
+
+### Alterado
+- Pagamento em dinheiro continua pelo WhatsApp, agora com frete e endereço na mensagem.
+- Removido o acréscimo de cartão da loja física (+10%/+5%) das compras pelo site.
+
 ## [0.5.0] - 2026-12-02
 
 ### Alterado

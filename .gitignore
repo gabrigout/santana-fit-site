@@ -15,3 +15,7 @@ npm-debug.log*
 # Arquivos locais
 .env
 *.local
+
+# Cloudflare (local)
+.wrangler/
+.dev.vars

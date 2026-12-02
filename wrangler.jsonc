@@ -1,0 +1,20 @@
+{
+  // Santana Fit no Cloudflare Workers.
+  // O site é estático; o Worker (worker/index.js) só atende /api/* (pagamento online).
+  "name": "santana-fit-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-10-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+    // Os arquivos do site são entregues primeiro; o Worker só roda quando o endereço
+    // não é um arquivo (ex.: /api/checkout). Assim funciona no wrangler 3 e 4.
+  },
+  "vars": {
+    // InfiniteTag da loja (sem o "$"). Não é segredo: é o "@" público da conta.
+    "INFINITEPAY_HANDLE": "marcia19068",
+    // Endereço público do site, usado na volta depois do pagamento.
+    "SITE_URL": "https://santana-fit-site.santanafit.workers.dev"
+  },
+  "observability": { "enabled": true }
+}

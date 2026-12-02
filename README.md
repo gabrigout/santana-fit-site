@@ -5,7 +5,7 @@
 # Santana Fit
 
 **Loja online de moda fitness feminina de Belém-PA.**<br>
-Catálogo com 26 produtos reais, preço de atacado automático, sacola e pedido pronto pelo WhatsApp.
+Catálogo com 26 produtos reais, preço de atacado automático, frete por bairro e pagamento com Pix ou cartão.
 
 [**Ver o site no ar →**](https://santana-fit-site.santanafit.workers.dev)
 
@@ -30,11 +30,13 @@ A Santana Fit vendia pelo Instagram e por uma loja genérica com pouca identidad
 
 - **Catálogo real**: 26 produtos importados da loja anterior, com preço de varejo e de atacado, tamanho, tecido e galeria de fotos.
 - **Atacado automático**: a partir de 3 peças (podendo misturar o catálogo) a sacola aplica o preço de atacado e mostra quanto a cliente economizou.
-- **Sacola e Finalizar compra**: a cliente escolhe as peças, preenche os dados e o pedido completo chega pronto no WhatsApp da loja.
+- **Pagamento online**: Pix ou cartão em até 12x pelo Checkout Integrado da InfinitePay. Um servidor no Cloudflare recalcula preços e frete antes de gerar o pagamento, então ninguém altera valores pelo navegador.
+- **Frete por distância**: 89 bairros de Belém, Icoaraci, Outeiro, Ananindeua, Marituba e Benevides, calculados pela distância de carro até a loja. Retirada na loja grátis.
+- **Dinheiro pelo WhatsApp**: quem prefere pagar em dinheiro envia o pedido completo, com frete e endereço, para o WhatsApp da loja.
 - **Filtro por categoria** e links diretos (`shop.html?cat=Perfumaria`).
 - **Identidade visual própria**: Cormorant Garamond nos títulos, Montserrat no texto, paleta preta, dourado champanhe e off-white.
 - **Feito para o celular**: a maior parte das clientes chega pelo Instagram, então tudo foi pensado primeiro para a tela pequena.
-- **Sem banco de dados nem servidor caro**: site estático publicado no Cloudflare.
+- **Leve e barato**: site estático com um pequeno servidor (Cloudflare Worker) só para o pagamento.
 
 ## Telas
 
@@ -53,13 +55,17 @@ A Santana Fit vendia pelo Instagram e por uma loja genérica com pouca identidad
 | **Front-end** | HTML, CSS e JavaScript sem etapa de build |
 | **Layout** | Bootstrap 5.3.9 sobre o template [Zay Shop](https://templatemo.com/tm-559-zay-shop) (TemplateMo), totalmente repaginado |
 | **Fontes** | Cormorant Garamond e Montserrat (Google Fonts) |
+| **Servidor** | Cloudflare Worker (`worker/index.js`) para checkout e confirmação de pagamento |
+| **Pagamento** | InfinitePay, Checkout Integrado (Pix e cartão) |
 | **Hospedagem** | Cloudflare Workers, com deploy automático a cada push na `main` |
 
 ## Como funciona
 
 - **Produtos**: `assets/js/produtos.js` guarda nome, categoria, preços, tamanhos, tecido, descrição e fotos. Editou ali, o site inteiro muda.
 - **Páginas**: `assets/js/loja.js` monta coleção, destaques e página de produto a partir desses dados.
-- **Sacola**: `assets/js/sacola.js` guarda os itens no navegador da cliente, calcula o atacado e monta a mensagem do WhatsApp.
+- **Sacola**: `assets/js/sacola.js` guarda os itens no navegador da cliente, calcula o atacado e o frete e envia o pedido para o pagamento (ou para o WhatsApp, se for em dinheiro).
+- **Frete**: `assets/data/frete.json` traz o valor de cada bairro, e o servidor usa a mesma tabela para conferir.
+- **Pagamento**: `worker/index.js` cria o link na InfinitePay (`POST /api/checkout`) e confirma o pagamento (`POST /api/confirmar`). Na volta, `pedido.html` mostra a confirmação. Configuração em `wrangler.jsonc` e nas variáveis do Cloudflare (`INFINITEPAY_HANDLE`, `SITE_URL` e, opcionalmente, `INFINITEPAY_API_KEY` e `CARTAO_ACRESCIMO`).
 - **Visual**: cores e fontes em variáveis no topo de `assets/css/custom.css`.
 - **Modo demonstração**: com `demonstracao: true` em `produtos.js`, endereço, e-mail e depoimentos de exemplo aparecem com uma faixa de aviso.
 
@@ -67,10 +73,13 @@ A Santana Fit vendia pelo Instagram e por uma loja genérica com pouca identidad
 
 ```
 .
-├── index.html, shop.html, shop-single.html, about.html, contact limpo.html, sacola.html
+├── index.html, shop.html, shop-single.html, about.html, contact limpo.html, sacola.html, pedido.html
+├── worker/       # servidor do Cloudflare (pagamento)
+├── wrangler.jsonc
 ├── assets/
 │   ├── css/      # Bootstrap, template e custom.css (identidade da marca)
-│   ├── js/       # produtos.js (dados), loja.js (páginas), sacola.js (sacola)
+│   ├── js/       # produtos.js (dados), loja.js (páginas), sacola.js (sacola), pedido.js (confirmação)
+│   ├── data/     # frete.json (frete por bairro)
 │   └── img/      # logo e fotos dos produtos (img/produtos)
 ├── docs/prints/  # imagens deste README
 ├── legado/       # primeira versão do site, feita do zero
@@ -80,19 +89,27 @@ A Santana Fit vendia pelo Instagram e por uma loja genérica com pouca identidad
 
 ## Rodar localmente
 
-Não precisa instalar nada:
+Só as páginas (sem o pagamento):
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Acesse `http://localhost:8000`. Para testar no celular, use o IP do computador na mesma rede Wi-Fi.
+Com o pagamento (servidor do Cloudflare):
+
+```bash
+npx wrangler dev
+```
+
+Acesse `http://localhost:8000` ou `http://localhost:8787`. Para testar no celular, use o IP do computador na mesma rede Wi-Fi.
 
 ## Roteiro
 
 - [x] Site com a identidade da marca e catálogo real
 - [x] Sacola com atacado automático e pedido pelo WhatsApp
-- [ ] Pagamento online com Pix e cartão (InfinitePay) e frete calculado por bairro, em andamento no [PR #1](https://github.com/gabrigout/santana-fit-site/pull/1)
+- [x] Frete calculado por bairro
+- [x] Pagamento online com Pix e cartão (InfinitePay)
+- [ ] Ativar o checkout na conta InfinitePay, configurar a taxa do cartão e fazer o primeiro teste real
 - [ ] Painel de gestão da loja (vendas, estoque, entregas e financeiro) em [santana-fit-controle](https://github.com/gabrigout/santana-fit-controle), conectado a este site
 - [ ] Trocar os dados de demonstração pelos reais e publicar a política de privacidade
 - [ ] Domínio próprio
