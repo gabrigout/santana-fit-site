@@ -80,3 +80,12 @@
 
 /* Formulários */
 .form-control:focus { border-color: var(--sf-gold); box-shadow: 0 0 0 .2rem rgba(212, 175, 95, .25); }
+
+/* Fotos dos produtos */
+.foto-produto { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+.foto-hero { max-height: 460px; width: 100%; object-fit: cover; border: 1px solid var(--sf-gold-lo); }
+.cat-img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
+.filtro-link.ativo { color: var(--sf-gold-text) !important; font-weight: 500; }
+.product-wap .card-body .h3 { font-size: 22px !important; }
+.text-muted { color: #6f6657 !important; }
+.produto .product-wap { height: calc(100% - 1.5rem); }
