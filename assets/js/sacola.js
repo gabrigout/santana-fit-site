@@ -1,7 +1,8 @@
 /*
-  Santana Fit - sacola e finalização do pedido pelo WhatsApp.
+  Santana Fit - sacola e finalização do pedido.
   A sacola fica salva só no navegador de quem está comprando (localStorage).
-  Nada é enviado para servidor: ao finalizar, o pedido abre no WhatsApp da loja.
+  Pix ou cartão: o pedido vai para /api/checkout (worker/index.js), que confere preços e frete
+  e devolve o link de pagamento da InfinitePay. Dinheiro: o pedido abre no WhatsApp da loja.
   Carregue este arquivo DEPOIS de produtos.js e ANTES de loja.js.
 */
 (function () {
@@ -50,18 +51,16 @@
     avisoTimer = setTimeout(function () { avisoEl.classList.remove("visivel"); }, 3500);
   }
 
-  // Cálculo do pedido: atacado a partir de N peças (pode misturar), acréscimo no cartão
-  function calcular(itens, pagamento) {
+  // Cálculo do pedido: atacado a partir de N peças (pode misturar o catálogo)
+  function calcular(itens) {
     var pecas = totalPecas(itens), atacado = pecas >= S.atacadoMinimo;
     var linhas = itens.map(function (i) {
       var p = porId[i.id], unit = atacado && p.atacado ? p.atacado : p.preco;
-      return { item: i, p: p, unit: unit, total: unit * i.qtd };
+      return { item: i, p: p, unit: unit, total: Math.round(unit * i.qtd * 100) / 100 };
     });
-    var subtotal = linhas.reduce(function (s, l) { return s + l.total; }, 0);
+    var subtotal = Math.round(linhas.reduce(function (s, l) { return s + l.total; }, 0) * 100) / 100;
     var varejo = linhas.reduce(function (s, l) { return s + l.p.preco * l.item.qtd; }, 0);
-    var taxa = pagamento === "Cartão de crédito" ? S.acrescimoCartao.credito : pagamento === "Cartão de débito" ? S.acrescimoCartao.debito : 0;
-    var acrescimo = Math.round(subtotal * taxa * 100) / 100;
-    return { linhas: linhas, pecas: pecas, atacado: atacado, subtotal: subtotal, economia: varejo - subtotal, taxa: taxa, acrescimo: acrescimo, total: subtotal + acrescimo };
+    return { linhas: linhas, pecas: pecas, atacado: atacado, subtotal: subtotal, economia: Math.round((varejo - subtotal) * 100) / 100 };
   }
 
   // ----- Componentes usados por loja.js -----
@@ -113,6 +112,9 @@
   window.Sacola = { botaoAdicionar: botaoAdicionar, formularioProduto: formularioProduto, adicionar: adicionar };
 
   // ----- Página Finalizar compra (sacola.html) -----
+  // Frete: tabela por bairro em assets/data/frete.json (a mesma que o servidor confere)
+  var FRETE = null;
+
   function paginaSacola() {
     var lista = document.getElementById("sacola-itens");
     if (!lista) return;
@@ -120,32 +122,65 @@
     var form = document.getElementById("form-pedido");
     var obs = document.getElementById("pedido-obs"), contObs = document.getElementById("pedido-obs-contador");
     var blocoEndereco = document.getElementById("bloco-endereco");
-    var botao = document.getElementById("finalizar-pedido");
+    var selRegiao = document.getElementById("pedido-regiao"), selBairro = document.getElementById("pedido-bairro");
+    var notaFrete = document.getElementById("frete-nota");
+    var btnPagar = document.getElementById("btn-pagar"), botaoWhats = document.getElementById("finalizar-pedido");
+    var status = document.getElementById("pagar-status");
     var erros = document.getElementById("pedido-erros");
     var enviado = document.getElementById("pedido-enviado");
 
     function valor(nome) { var c = form.querySelector('[name="' + nome + '"]:checked') || form.elements[nome]; return c ? String(c.value || "").trim() : ""; }
+    function bairroEscolhido() {
+      if (!FRETE) return null;
+      var r = FRETE.regioes.filter(function (x) { return x.nome === selRegiao.value; })[0];
+      return r ? (r.bairros.filter(function (b) { return b.nome === selBairro.value; })[0] || null) : null;
+    }
+    // Frete em reais, null = a combinar, undefined = ainda não escolhido
+    function freteAtual() {
+      var t = valor("entrega");
+      if (t === "retirada") return 0;
+      if (t !== "entrega") return undefined;
+      var b = bairroEscolhido();
+      return b ? b.frete : undefined;
+    }
+    function soWhats() { return valor("pagamento") === "dinheiro" || freteAtual() === null; }
 
-    function mensagem(c) {
+    // Monta as listas de cidade e bairro
+    function preencherRegioes() {
+      selRegiao.textContent = "";
+      var o0 = el("option", null, "Escolha"); o0.value = ""; selRegiao.appendChild(o0);
+      FRETE.regioes.forEach(function (r) { var o = el("option", null, r.nome); o.value = r.nome; selRegiao.appendChild(o); });
+    }
+    function preencherBairros() {
+      selBairro.textContent = "";
+      var r = FRETE && FRETE.regioes.filter(function (x) { return x.nome === selRegiao.value; })[0];
+      var o0 = el("option", null, r ? "Escolha o bairro" : "Escolha a cidade"); o0.value = ""; selBairro.appendChild(o0);
+      selBairro.disabled = !r;
+      if (r) r.bairros.forEach(function (b) {
+        var o = el("option", null, b.nome + " · " + (b.frete == null ? "a combinar" : b.frete === 0 ? "grátis" : real(b.frete)));
+        o.value = b.nome; selBairro.appendChild(o);
+      });
+    }
+
+    function mensagem(c, f) {
       var m = ["*Novo pedido pelo site - Santana Fit*", "", "*Itens*"];
       c.linhas.forEach(function (l) {
-        m.push("- " + l.item.qtd + "x " + l.p.nome + (l.item.tamanho ? " (tam. " + l.item.tamanho + ")" : "") + " - " + real(l.total));
+        m.push("- " + l.item.qtd + "x " + l.p.nome + (l.item.tamanho && l.item.tamanho !== "Único" ? " (tam. " + l.item.tamanho + ")" : "") + " - " + real(l.total));
       });
       m.push("");
       m.push("Subtotal: " + real(c.subtotal) + (c.atacado ? " (preço de atacado, " + c.pecas + " peças)" : ""));
-      if (c.acrescimo) m.push("Acréscimo do cartão (" + Math.round(c.taxa * 100) + "%): " + real(c.acrescimo));
-      m.push("*Total: " + real(c.total) + "*");
-      m.push("Frete: a combinar");
+      m.push("Frete: " + (f == null ? "a combinar" : f === 0 ? "grátis" : real(f)));
+      if (f != null) m.push("*Total: " + real(c.subtotal + f) + "*");
       m.push("");
       m.push("*Cliente:* " + valor("nome"));
-      if (valor("telefone")) m.push("*Telefone:* " + valor("telefone"));
-      var ent = valor("entrega");
-      m.push("*Entrega:* " + ent);
-      if (ent.indexOf("Entrega") === 0) {
-        m.push("Endereço: " + valor("endereco") + (valor("bairro") ? ", " + valor("bairro") : "") + (valor("cep") ? " - CEP " + valor("cep") : ""));
+      m.push("*WhatsApp:* " + valor("telefone"));
+      if (valor("entrega") === "retirada") m.push("*Entrega:* retirar na loja");
+      else {
+        m.push("*Entrega:* " + valor("bairro") + ", " + valor("regiao"));
+        m.push("Endereço: " + valor("endereco") + (valor("numero") ? ", " + valor("numero") : "") + (valor("complemento") ? " - " + valor("complemento") : "") + (valor("cep") ? " - CEP " + valor("cep") : ""));
         if (valor("referencia")) m.push("Referência: " + valor("referencia"));
       }
-      m.push("*Pagamento:* " + valor("pagamento"));
+      m.push("*Pagamento:* " + (valor("pagamento") === "dinheiro" ? "Dinheiro" : "a combinar"));
       if (valor("obs")) { m.push(""); m.push("*Observações:* " + valor("obs")); }
       return m.join("\n");
     }
@@ -154,7 +189,7 @@
       var itens = itensValidos();
       vazia.hidden = itens.length > 0; cheia.hidden = itens.length === 0;
       if (!itens.length) return;
-      var c = calcular(itens, valor("pagamento"));
+      var c = calcular(itens), f = freteAtual();
       lista.textContent = "";
       c.linhas.forEach(function (l, idx) {
         var li = el("li", "item-sacola");
@@ -183,27 +218,45 @@
       document.getElementById("resumo-subtotal").textContent = real(c.subtotal);
       var at = document.getElementById("resumo-atacado");
       if (c.atacado) { at.textContent = "Preço de atacado aplicado (" + c.pecas + " peças). Você economiza " + real(c.economia) + "."; }
-      else { var f = S.atacadoMinimo - c.pecas; at.textContent = "Faltam " + f + (f === 1 ? " peça" : " peças") + " para o preço de atacado (pode misturar o catálogo)."; }
-      var lAc = document.getElementById("linha-acrescimo");
-      lAc.hidden = !c.acrescimo;
-      document.getElementById("resumo-acrescimo-rotulo").textContent = "Acréscimo do cartão (" + Math.round(c.taxa * 100) + "%)";
-      document.getElementById("resumo-acrescimo").textContent = real(c.acrescimo);
-      document.getElementById("resumo-total").textContent = real(c.total);
-      botao.href = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(mensagem(c));
+      else { var falta = S.atacadoMinimo - c.pecas; at.textContent = "Faltam " + falta + (falta === 1 ? " peça" : " peças") + " para o preço de atacado (pode misturar o catálogo)."; }
+      document.getElementById("resumo-frete").textContent = f === undefined ? "Escolha a entrega" : f === null ? "A combinar" : f === 0 ? "Grátis" : real(f);
+      document.getElementById("resumo-total").textContent = real(c.subtotal + (f || 0)) + (f === undefined || f === null ? " + frete" : "");
+      var b = bairroEscolhido();
+      if (notaFrete) {
+        notaFrete.hidden = valor("entrega") !== "entrega" || !b;
+        if (b) notaFrete.textContent = b.frete == null
+          ? "Para " + b.nome + " o frete é combinado pelo WhatsApp."
+          : "Frete para " + b.nome + ": " + real(b.frete) + " (cerca de " + String(b.km).replace(".", ",") + " km da loja).";
+      }
+      var whats = soWhats();
+      btnPagar.hidden = whats; botaoWhats.hidden = !whats;
+      botaoWhats.href = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(mensagem(c, f));
     }
 
     function validar() {
       var falta = [];
       if (!valor("nome")) falta.push("seu nome");
+      if (valor("telefone").replace(/\D/g, "").length < 10) falta.push("seu WhatsApp com DDD");
       var ent = valor("entrega");
       if (!ent) falta.push("a forma de entrega");
-      else if (ent.indexOf("Entrega") === 0 && !valor("endereco")) falta.push("o endereço de entrega");
+      else if (ent === "entrega") {
+        if (!bairroEscolhido()) falta.push("a cidade e o bairro");
+        if (!valor("endereco")) falta.push("a rua");
+      }
       if (!valor("pagamento")) falta.push("a forma de pagamento");
       return falta;
     }
+    function mostrarErro(texto) { erros.textContent = texto; erros.hidden = false; erros.focus(); }
+    function errosValidacao() {
+      var falta = validar();
+      if (!falta.length) { erros.hidden = true; return false; }
+      mostrarErro("Para finalizar, preencha " + falta.join(", ").replace(/, ([^,]*)$/, " e $1") + ".");
+      return true;
+    }
 
-    form.addEventListener("input", function () {
-      blocoEndereco.hidden = valor("entrega").indexOf("Entrega") !== 0;
+    form.addEventListener("input", function (ev) {
+      if (ev.target === selRegiao) preencherBairros();
+      blocoEndereco.hidden = valor("entrega") !== "entrega";
       if (contObs) contObs.textContent = obs.value.length + "/500";
       if (!erros.hidden && !validar().length) erros.hidden = true;
       render();
@@ -211,17 +264,37 @@
     form.addEventListener("change", function () { form.dispatchEvent(new Event("input")); });
     form.addEventListener("submit", function (e) { e.preventDefault(); });
 
-    botao.addEventListener("click", function (e) {
-      var falta = validar();
-      if (falta.length) {
-        e.preventDefault();
-        erros.textContent = "Para finalizar, preencha " + falta.join(", ").replace(/, ([^,]*)$/, " e $1") + ".";
-        erros.hidden = false; erros.focus();
-        return;
-      }
-      erros.hidden = true;
+    // Dinheiro (ou frete a combinar): pedido vai para o WhatsApp
+    botaoWhats.addEventListener("click", function (e) {
+      if (errosValidacao()) { e.preventDefault(); return; }
       render();
       enviado.hidden = false;
+    });
+
+    // Pix ou cartão: o servidor confere tudo e devolve o link de pagamento da InfinitePay
+    btnPagar.addEventListener("click", function () {
+      if (errosValidacao()) return;
+      var itens = itensValidos();
+      var corpo = {
+        itens: itens.map(function (i) { return { id: i.id, qtd: i.qtd, tamanho: i.tamanho || "" }; }),
+        cliente: { nome: valor("nome"), telefone: valor("telefone") },
+        entrega: valor("entrega") === "retirada" ? { tipo: "retirada" } : {
+          tipo: "entrega", regiao: valor("regiao"), bairro: valor("bairro"), endereco: valor("endereco"), numero: valor("numero"),
+          complemento: valor("complemento"), cep: valor("cep"), referencia: valor("referencia"),
+        },
+      };
+      btnPagar.disabled = true; status.hidden = false; erros.hidden = true;
+      fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corpo) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok || !res.d.link || !/^https:\/\//.test(res.d.link)) throw new Error(res.d.erro || "");
+          try { localStorage.setItem("santanafit_ultimo_pedido", JSON.stringify({ pedido: res.d.pedido, obs: valor("obs"), criadoEm: new Date().toISOString() })); } catch (e) { /* segue sem guardar */ }
+          window.location.href = res.d.link;
+        })
+        .catch(function (e) {
+          btnPagar.disabled = false; status.hidden = true;
+          mostrarErro((e && e.message) || "O pagamento online não abriu. Tente de novo ou escolha pagar em dinheiro para enviar pelo WhatsApp.");
+        });
     });
 
     document.getElementById("esvaziar-sacola").addEventListener("click", function () {
@@ -230,8 +303,14 @@
 
     blocoEndereco.hidden = true;
     render();
+    fetch("assets/data/frete.json").then(function (r) { return r.json(); }).then(function (d) {
+      FRETE = d; preencherRegioes(); preencherBairros(); render();
+    }).catch(function () {
+      selRegiao.textContent = ""; var o = el("option", null, "Não carregou. Atualize a página."); o.value = ""; selRegiao.appendChild(o);
+    });
   }
 
-  document.addEventListener("DOMContentLoaded", function () { atualizarContador(); paginaSacola(); });
-  if (document.readyState !== "loading") { atualizarContador(); paginaSacola(); }
+  var iniciado = false;
+  function iniciar() { if (iniciado) return; iniciado = true; atualizarContador(); paginaSacola(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();

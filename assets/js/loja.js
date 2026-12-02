@@ -138,8 +138,8 @@
     if (p.tamanhos.length) linhas.push(["Tamanho", p.tamanhos.join(", ")]);
     if (p.tecido) linhas.push(["Tecido", p.tecido]);
     if (p.nota) linhas.push(["Observação", p.nota]);
-    linhas.push(["Pagamento", "Pix ou dinheiro: valor do anúncio. Cartão: +10% no crédito, +5% no débito."]);
-    linhas.push(["Entrega", "Belém e regiões, a combinar."]);
+    linhas.push(["Pagamento", "Pix ou cartão em até 12x pelo site, ou dinheiro na entrega."]);
+    linhas.push(["Entrega", "Belém e região, com frete pela distância a partir de R$ 3,00. Retirada na loja grátis."]);
     linhas.forEach(function (l) {
       var li = el("li"); li.appendChild(el("strong", null, l[0] + ": ")); li.appendChild(document.createTextNode(l[1])); info.appendChild(li);
     });

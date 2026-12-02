@@ -15,7 +15,8 @@ A cliente monta a **sacola**, preenche nome, entrega e forma de pagamento em **F
 | Início | `index.html` | Carrossel, categorias e destaques |
 | Coleção | `shop.html` | 26 produtos com filtro por categoria |
 | Produto | `shop-single.html?p=...` | Galeria, preço, atacado, tamanho, tecido, sacola e WhatsApp |
-| Finalizar compra | `sacola.html` | Sacola, dados, entrega, pagamento e envio do pedido pelo WhatsApp |
+| Finalizar compra | `sacola.html` | Sacola, entrega com frete por bairro e pagamento (Pix/cartão no site ou dinheiro pelo WhatsApp) |
+| Pedido | `pedido.html` | Confirmação do pagamento e envio dos dados da entrega para a loja |
 | Sobre | `about.html` | A loja, como atendemos, horários e política de troca |
 | Contato | `contact limpo.html` | WhatsApp, Instagram, local e horários |
 
@@ -26,13 +27,21 @@ A cliente monta a **sacola**, preenche nome, entrega e forma de pagamento em **F
 - **Sacola:** `assets/js/sacola.js`. Atacado a partir de 3 peças (pode misturar), +10% no crédito e +5% no débito, configurados em `produtos.js`. A sacola fica só no navegador da cliente.
 - **Modo demonstração:** com `demonstracao: true` em `assets/js/produtos.js`, o site mostra endereço, e-mail e depoimentos **de exemplo**, com uma faixa de aviso no topo. Ao receber os dados reais, troque os valores e mude para `false`.
 
+## Pagamento online
+- **Como funciona:** a sacola envia o pedido para `/api/checkout` (`worker/index.js`, Cloudflare Worker). O servidor recalcula preços, atacado e frete a partir de `assets/js/produtos.js` e `assets/data/frete.json` (nunca confia no navegador) e cria o link no Checkout Integrado da InfinitePay. Na volta, `pedido.html` confere em `/api/confirmar`.
+- **Configuração** (`wrangler.jsonc` e Cloudflare > Settings > Variables and Secrets): `INFINITEPAY_HANDLE` (InfiniteTag), `SITE_URL`; opcionais `INFINITEPAY_API_KEY` (secreto) e `CARTAO_ACRESCIMO` (ex.: `4.6`, cartão mais caro e Pix no preço normal).
+- **Testar localmente:** `npx wrangler dev` e acesse `http://localhost:8787`.
+
 ## Estrutura
 ```
 .
-├── index.html, shop.html, shop-single.html, about.html, contact limpo.html
+├── index.html, shop.html, shop-single.html, about.html, contact limpo.html, sacola.html, pedido.html
+├── worker/        # servidor do Cloudflare (pagamento online)
+├── wrangler.jsonc # configuração do Cloudflare
 ├── assets/
 │   ├── css/    # bootstrap, template e custom.css (marca)
-│   ├── js/     # produtos.js (dados), loja.js (páginas) e sacola.js (sacola e pedido)
+│   ├── js/     # produtos.js (dados), loja.js (páginas), sacola.js (sacola) e pedido.js (confirmação)
+│   ├── data/   # frete.json (frete por bairro)
 │   ├── img/    # imagens do template e logo; fotos reais em img/produtos/
 │   └── webfonts/
 ├── legado/     # primeira versão do site, feita do zero

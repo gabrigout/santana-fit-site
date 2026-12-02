@@ -12,15 +12,11 @@ window.SANTANA = {
   "demonstracao": true,
   "whatsapp": "5591920081828",
   "atacadoMinimo": 3,
-  "acrescimoCartao": {
-    "credito": 0.1,
-    "debito": 0.05
-  },
   "loja": {
     "tipo": "Loja física com provador e entrega em Belém e regiões",
     "endereco": "Rua dos Exemplos, 123, Sala 4 · Marco · Belém-PA",
     "email": "contato@santanafit.com.br",
-    "pagamento": "Pix ou dinheiro (valor do anúncio), cartão de crédito (+10%) ou débito (+5%)"
+    "pagamento": "Pix ou cartão em até 12x pelo site, ou dinheiro na entrega"
   },
   "depoimentos": [
     {

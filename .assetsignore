@@ -1,0 +1,14 @@
+# Arquivos do repositório que não devem ser publicados como páginas do site
+.git
+.github
+.gitignore
+.gitattributes
+.editorconfig
+.assetsignore
+.wrangler
+.dev.vars
+node_modules
+worker
+wrangler.jsonc
+package.json
+package-lock.json
