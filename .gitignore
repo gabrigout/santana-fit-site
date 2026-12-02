@@ -1,0 +1,17 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependências e logs
+node_modules/
+npm-debug.log*
+
+# Arquivos locais
+.env
+*.local
