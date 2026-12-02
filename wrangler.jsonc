@@ -1,14 +1,14 @@
 {
   // Santana Fit no Cloudflare Workers.
   // O site é estático; o Worker (worker/index.js) só atende /api/* (pagamento online).
-  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "santana-fit-site",
   "main": "worker/index.js",
   "compatibility_date": "2025-10-01",
   "assets": {
     "directory": ".",
-    "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "binding": "ASSETS"
+    // Os arquivos do site são entregues primeiro; o Worker só roda quando o endereço
+    // não é um arquivo (ex.: /api/checkout). Assim funciona no wrangler 3 e 4.
   },
   "vars": {
     // InfiniteTag da loja (sem o "$"). Não é segredo: é o "@" público da conta.
