@@ -1,207 +1,432 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Santana Fit | Moda Fitness Feminina em Belém</title>
-<meta name="description" content="Santana Fit: moda fitness feminina em Belém-PA. Conjuntos, leggings, macacões, tops e acessórios no varejo e no atacado.">
-<meta name="theme-color" content="#0a0908">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
-<style>
-/* Layout: palco preto com detalhes dourados; hero centrado, depois seções em grade, contato no rodapé */
-:root{
-  --bg:#0a0908; --bg2:#13110d; --line:#3a2f18;
-  --gold:#d4af5f; --gold-hi:#f1d78f; --gold-lo:#9a7a32;
-  --fg:#f4efe4; --muted:#b9ae98;
-  --display:'Cormorant Garamond',Georgia,serif;
-  --body:'Jost','Helvetica Neue',Arial,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
-h2{font-size:clamp(2rem,5vw,3rem);line-height:1.1}
-.gold-text{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;letter-spacing:.04em;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 60%,var(--gold-lo));color:#17110a;border:0;cursor:pointer;font-family:var(--body);font-size:1rem}
-.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-lo)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+    <title>Zay Shop eCommerce HTML CSS Template</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-/* topo */
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(10,9,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem}
-.brand{font-family:var(--display);font-size:1.4rem;letter-spacing:.14em;text-decoration:none}
-.links{display:flex;gap:1.4rem;font-size:.9rem;letter-spacing:.06em}
-.links a{text-decoration:none;color:var(--muted)}
-.links a:hover{color:var(--gold-hi)}
-@media(max-width:640px){.links{display:none}}
+    <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
 
-/* hero */
-.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem);padding-bottom:4rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,#2a2010 0%,transparent 62%)}
-.hero .logo{width:150px;height:auto;border-radius:50%;display:block;margin:0 auto 1.2rem;box-shadow:0 0 0 1px var(--gold-lo),0 0 60px rgba(212,175,95,.18)}
-.hero h1{font-size:clamp(3rem,11vw,6rem);letter-spacing:.12em;line-height:1}
-.hero .fit{display:flex;align-items:center;justify-content:center;gap:1rem;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:600;letter-spacing:.2em;margin-top:.2rem}
-.hero .fit::before,.hero .fit::after{content:"";height:1px;width:clamp(36px,12vw,120px);background:var(--gold-lo)}
-.hero .sub{margin:1.4rem 0 2rem;color:var(--muted);letter-spacing:.3em;font-size:.8rem;text-transform:uppercase}
-.hero .cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-.hero .lead{max-width:34rem;margin:0 auto 2rem;font-size:1.15rem;color:var(--fg)}
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/templatemo.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
 
-section{padding-block:4.5rem;border-top:1px solid var(--line)}
-.head{display:grid;gap:.6rem;margin-bottom:2.4rem}
+    <!-- Load fonts style after rendering the layout styles -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+<!--
+    
+TemplateMo 559 Zay Shop
 
-/* sobre */
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:start}
-.about p{margin:0 0 1rem;color:var(--muted)}
-.about p:first-of-type{color:var(--fg);font-size:1.2rem}
-.facts{display:grid;gap:.9rem;margin:0;padding:0;list-style:none}
-.facts li{padding:1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:var(--bg2);min-width:0}
-.facts b{display:block;font-family:var(--display);font-size:1.35rem;font-weight:600;color:var(--gold-hi)}
-.facts span{color:var(--muted);font-size:.95rem}
-@media(max-width:760px){.about{grid-template-columns:1fr}}
+https://templatemo.com/tm-559-zay-shop
 
-/* coleção */
-.cats{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
-.cats span{padding:.45rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
-.card{margin:0;position:relative;overflow:hidden;border-radius:12px;background:var(--bg2);border:1px solid var(--line);aspect-ratio:3/4}
-.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.card:hover img{transform:scale(1.04)}
-.card figcaption{position:absolute;inset:auto 0 0 0;padding:2.4rem 1rem .9rem;background:linear-gradient(transparent,rgba(10,9,8,.92));font-family:var(--display);font-size:1.25rem;color:var(--gold-hi)}
-.note{margin-top:1.6rem;color:var(--muted);text-align:center}
-
-/* atendimento */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
-.panel{border:1px solid var(--gold-lo);border-radius:18px;padding:1.6rem;background:var(--bg2);min-width:0}
-.panel h3{font-size:1.7rem;margin-bottom:1rem;color:var(--gold-hi)}
-.hours{display:grid;gap:.9rem;margin:0}
-.hours div{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
-.hours div:last-child{border:0;padding:0}
-.hours dt{font-weight:500}.hours dd{margin:0;color:var(--gold);font-variant-numeric:tabular-nums}
-.hours small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
-.rules{margin:0;padding:0;list-style:none;display:grid;gap:.7rem}
-.rules li{padding-left:1.4rem;position:relative;color:var(--muted)}
-.rules li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.rules b{color:var(--fg);font-weight:500}
-
-/* contato */
-.contact{text-align:center}
-.contact h2{margin-bottom:1rem}
-.contact p{max-width:34rem;margin:0 auto 1.8rem;color:var(--muted)}
-.num{display:inline-block;margin-top:1.2rem;font-size:1.3rem;letter-spacing:.06em;user-select:all;color:var(--gold-hi)}
-.mini{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem;color:var(--muted);font-size:.95rem}
-footer{padding-block:2rem;padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
-
+-->
 </head>
+
 <body>
-<nav>
-  <div class="wrap">
-    <a class="brand gold-text" href="#inicio">SANTANA FIT</a>
-    <div class="links">
-      <a href="#sobre">Sobre</a><a href="#colecao">Coleção</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a>
-    </div>
-    <a class="btn" style="padding:.55rem 1.1rem;font-size:.9rem" href="https://wa.me/5591920081828" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
-</nav>
+    <!-- Start Top Nav -->
+    <nav class="navbar navbar-expand-lg bg-dark navbar-light d-none d-lg-block" id="templatemo_nav_top">
+        <div class="container text-light">
+            <div class="w-100 d-flex justify-content-between">
+                <div>
+                    <i class="fa fa-envelope mx-2"></i>
+                    <a class="navbar-sm-brand text-light text-decoration-none" href="mailto:info@company.com">info@company.com</a>
+                    <i class="fa fa-phone mx-2"></i>
+                    <a class="navbar-sm-brand text-light text-decoration-none" href="tel:010-020-0340">010-020-0340</a>
+                </div>
+                <div>
+                    <a class="text-light" href="https://fb.com/templatemo" target="_blank" rel="sponsored"><i class="fab fa-facebook-f fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="https://twitter.com/" target="_blank"><i class="fab fa-twitter fa-sm fa-fw me-2"></i></a>
+                    <a class="text-light" href="https://www.linkedin.com/" target="_blank"><i class="fab fa-linkedin fa-sm fa-fw"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Close Top Nav -->
 
-<header class="hero" id="inicio">
-  <div class="wrap">
-    <img class="logo" src="img/logo.jpg" alt="Logo Santana Fit: silhueta dourada de mulher correndo">
-    <h1 class="gold-text">SANTANA</h1>
-    <div class="fit gold-text">FIT</div>
-    <p class="sub">Moda fitness · Estilo · Bem-estar</p>
-    <p class="lead">Alta performance, conforto e estilo para o seu treino e para o seu dia a dia.</p>
-    <div class="cta">
-      <a class="btn" href="https://wa.me/5591920081828" target="_blank" rel="noopener">Fazer meu pedido</a>
-      <a class="btn ghost" href="#colecao">Ver coleção</a>
-    </div>
-  </div>
-</header>
 
-<section id="sobre">
-  <div class="wrap about">
-    <div>
-      <div class="head"><span class="eyebrow">Sobre a loja</span><h2>Moda fitness feminina, feita para acompanhar você</h2></div>
-      <p>A Santana Fit reúne peças de treino pensadas para quem quer se sentir bem em movimento: conjuntos, macacões, leggings, shorts, tops, camisetas e acessórios.</p>
-      <p>Atendemos no varejo e no atacado, com entrega em Belém e regiões. Cada peça é revisada antes de sair, e as novidades chegam toda semana.</p>
-    </div>
-    <ul class="facts">
-      <li><b>Varejo &amp; atacado</b><span>Para você e para a sua loja.</span></li>
-      <li><b>Belém, Pará</b><span>Entregamos em Belém e regiões.</span></li>
-      <li><b>Peças revisadas</b><span>Conferimos tudo antes da entrega.</span></li>
-    </ul>
-  </div>
-</section>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+        <div class="container d-flex justify-content-between align-items-center">
 
-<section id="colecao">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Nossa coleção</span><h2>Escolha seu próximo look de treino</h2></div>
-    <div class="cats"><span>Conjuntos</span><span>Macacões</span><span>Leggings</span><span>Shorts</span><span>Tops</span><span>Camisetas</span><span>Jaquetas</span><span>Acessórios</span></div>
-    <div class="grid">
-      <figure class="card"><img src="img/p01.jpg" alt="Conjunto de legging e top preto com detalhes brancos" loading="lazy"><figcaption>Conjunto legging e top</figcaption></figure>
-      <figure class="card"><img src="img/p02.jpg" alt="Conjuntos de top e shorts em azul e preto" loading="lazy"><figcaption>Top e shorts</figcaption></figure>
-      <figure class="card"><img src="img/p03.jpg" alt="Macacão azul marinho" loading="lazy"><figcaption>Macacão</figcaption></figure>
-      <figure class="card"><img src="img/p04.jpg" alt="Camiseta azul clara com detalhes refletivos" loading="lazy"><figcaption>Camiseta de treino</figcaption></figure>
-      <figure class="card"><img src="img/p05.jpg" alt="Legging rosa e peças em tons de azul" loading="lazy"><figcaption>Leggings</figcaption></figure>
-      <figure class="card"><img src="img/p06.jpg" alt="Conjunto roxo de top e shorts" loading="lazy"><figcaption>Conjunto roxo</figcaption></figure>
-      <figure class="card"><img src="img/p07.jpg" alt="Conjuntos de blusa e shorts em azul, lilás e preto" loading="lazy"><figcaption>Conjuntos coloridos</figcaption></figure>
-      <figure class="card"><img src="img/p08.jpg" alt="Macacão preto com decote frente única" loading="lazy"><figcaption>Macacão pantalona</figcaption></figure>
-      <figure class="card"><img src="img/p09.jpg" alt="Jaqueta rosa de treino" loading="lazy"><figcaption>Jaquetas</figcaption></figure>
-      <figure class="card"><img src="img/p10.jpg" alt="Conjunto vinho de top e legging" loading="lazy"><figcaption>Legging e top</figcaption></figure>
-      <figure class="card"><img src="img/p11.jpg" alt="Shorts em azul, vinho, preto e branco" loading="lazy"><figcaption>Shorts</figcaption></figure>
-      <figure class="card"><img src="img/p12.jpg" alt="Camisetas de tela em várias cores" loading="lazy"><figcaption>Camisetas</figcaption></figure>
-    </div>
-    <p class="note">Quer ver mais? Acompanhe os lançamentos no Instagram <a class="gold-text" href="https://instagram.com/santanafitoficial" target="_blank" rel="noopener"><b>@santanafitoficial</b></a></p>
-  </div>
-</section>
+            <a class="navbar-brand text-success logo h1 align-self-center" href="index.html">
+                Zay
+            </a>
 
-<section id="atendimento">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">Atendimento</span><h2>Estamos sempre aqui para te atender</h2></div>
-    <div class="two">
-      <div class="panel">
-        <h3>Horário de atendimento</h3>
-        <dl class="hours">
-          <div><dt>Segunda a sexta<small>Não fecha para almoço</small></dt><dd>8h30 às 18h30</dd></div>
-          <div><dt>Sábado<small>Sem intervalos</small></dt><dd>9h às 17h</dd></div>
-          <div><dt>Domingo</dt><dd>Fechado</dd></div>
-        </dl>
-      </div>
-      <div class="panel">
-        <h3>Política de troca</h3>
-        <ul class="rules">
-          <li>Trocas em até <b>7 dias</b> da compra.</li>
-          <li>Não trocamos peças <b>sem etiqueta</b>.</li>
-          <li>Não trocamos roupas <b>sujas</b> ou com <b>avarias</b> feitas pelo cliente.</li>
-          <li>Não trocamos peças em <b>promoção</b>.</li>
-          <li>Não trocamos peças de <b>atacado</b>: o produto vai revisado antes da entrega.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#templatemo_main_nav" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-<section class="contact" id="contato">
-  <div class="wrap">
-    <span class="eyebrow">Contato</span>
-    <h2 class="gold-text">Lançamentos e pedidos</h2>
-    <p>Chame no WhatsApp para ver os valores, as cores e os tamanhos disponíveis, ou para pedir no atacado.</p>
-    <a class="btn" href="https://wa.me/5591920081828" target="_blank" rel="noopener">Chamar no WhatsApp</a><br>
-    <span class="num">(91) 92008-1828</span>
-    <div class="mini">
-      <a href="https://instagram.com/santanafitoficial" target="_blank" rel="noopener">Instagram @santanafitoficial</a>
-      <span>Belém, PA · entregamos em Belém e regiões</span>
-    </div>
-  </div>
-</section>
+            <div class="align-self-center collapse navbar-collapse flex-fill  d-lg-flex justify-content-lg-between" id="templatemo_main_nav">
+                <div class="flex-fill">
+                    <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="shop.html">Shop</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact%20limpo.html">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="navbar align-self-center d-flex">
+                    <div class="d-lg-none flex-sm-fill mt-3 mb-4 col-7 col-sm-auto pr-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="inputMobileSearch" placeholder="Search ...">
+                            <div class="input-group-text">
+                                <i class="fa fa-fw fa-search"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="nav-icon d-none d-lg-inline" href="#" data-bs-toggle="modal" data-bs-target="#templatemo_search">
+                        <i class="fa fa-fw fa-search text-dark mr-2"></i>
+                    </a>
+                    <a class="nav-icon position-relative text-decoration-none" href="#">
+                        <i class="fa fa-fw fa-cart-arrow-down text-dark mr-1"></i>
+                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">7</span>
+                    </a>
+                    <a class="nav-icon position-relative text-decoration-none" href="#">
+                        <i class="fa fa-fw fa-user text-dark mr-3"></i>
+                        <span class="position-absolute top-0 left-100 translate-middle badge rounded-pill bg-light text-dark">+99</span>
+                    </a>
+                </div>
+            </div>
 
-<footer><div class="wrap">© Santana Fit · Moda fitness feminina</div></footer>
+        </div>
+    </nav>
+    <!-- Close Header -->
+
+    <!-- Modal -->
+    <div class="modal fade bg-white" id="templatemo_search" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="w-100 pt-1 mb-5 text-right">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="" method="get" class="modal-content modal-body border-0 p-0">
+                <div class="input-group mb-2">
+                    <input type="text" class="form-control" id="inputModalSearch" name="q" placeholder="Search ...">
+                    <button type="submit" class="input-group-text bg-success text-light">
+                        <i class="fa fa-fw fa-search text-white"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <!-- Start Banner Hero -->
+    <div id="template-mo-zay-hero-carousel" class="carousel slide" data-bs-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="0" class="active"></li>
+            <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="1"></li>
+            <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="container">
+                    <div class="row p-5">
+                        <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
+                            <img class="img-fluid" src="./assets/img/banner_img_01.jpg" alt="">
+                        </div>
+                        <div class="col-lg-6 mb-0 d-flex align-items-center">
+                            <div class="text-align-left align-self-center">
+                                <h1 class="h1 text-success"><b>Zay</b> eCommerce</h1>
+                                <h3 class="h2">Tiny and Perfect eCommerce Template</h3>
+                                <p>
+                                    Zay Shop is an eCommerce HTML5 CSS template with latest version of Bootstrap 5 (beta 1). 
+                                    This template is 100% free provided by <a rel="sponsored" class="text-success" href="https://templatemo.com" target="_blank">TemplateMo</a> website. 
+                                    Image credits go to <a rel="sponsored" class="text-success" href="https://stories.freepik.com/" target="_blank">Freepik Stories</a>,
+                                    <a rel="sponsored" class="text-success" href="https://unsplash.com/" target="_blank">Unsplash</a> and
+                                    <a rel="sponsored" class="text-success" href="https://icons8.com/" target="_blank">Icons 8</a>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row p-5">
+                        <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
+                            <img class="img-fluid" src="./assets/img/banner_img_02.jpg" alt="">
+                        </div>
+                        <div class="col-lg-6 mb-0 d-flex align-items-center">
+                            <div class="text-align-left">
+                                <h1 class="h1">Proident occaecat</h1>
+                                <h3 class="h2">Aliquip ex ea commodo consequat</h3>
+                                <p>
+                                    You are permitted to use this Zay CSS template for your commercial websites. 
+                                    You are <strong>not permitted</strong> to re-distribute the template ZIP file in any kind of template collection websites.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row p-5">
+                        <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
+                            <img class="img-fluid" src="./assets/img/banner_img_03.jpg" alt="">
+                        </div>
+                        <div class="col-lg-6 mb-0 d-flex align-items-center">
+                            <div class="text-align-left">
+                                <h1 class="h1">Repr in voluptate</h1>
+                                <h3 class="h2">Ullamco laboris nisi ut </h3>
+                                <p>
+                                    We bring you 100% free CSS templates for your websites. 
+                                    If you wish to support TemplateMo, please make a small contribution via PayPal or tell your friends about our website. Thank you.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="carousel-control-prev text-decoration-none w-auto ps-3" href="#template-mo-zay-hero-carousel" role="button" data-bs-slide="prev">
+            <i class="fas fa-chevron-left"></i>
+        </a>
+        <a class="carousel-control-next text-decoration-none w-auto pe-3" href="#template-mo-zay-hero-carousel" role="button" data-bs-slide="next">
+            <i class="fas fa-chevron-right"></i>
+        </a>
+    </div>
+    <!-- End Banner Hero -->
+
+
+    <!-- Start Categories of The Month -->
+    <section class="container py-5">
+        <div class="row text-center pt-3">
+            <div class="col-lg-6 m-auto">
+                <h1 class="h1">Categories of The Month</h1>
+                <p>
+                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+                    deserunt mollit anim id est laborum.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-md-4 p-5 mt-3">
+                <a href="#"><img src="./assets/img/category_img_01.jpg" class="rounded-circle img-fluid border"></a>
+                <h5 class="text-center mt-3 mb-3">Watches</h5>
+                <p class="text-center"><a class="btn btn-success">Go Shop</a></p>
+            </div>
+            <div class="col-12 col-md-4 p-5 mt-3">
+                <a href="#"><img src="./assets/img/category_img_02.jpg" class="rounded-circle img-fluid border"></a>
+                <h2 class="h5 text-center mt-3 mb-3">Shoes</h2>
+                <p class="text-center"><a class="btn btn-success">Go Shop</a></p>
+            </div>
+            <div class="col-12 col-md-4 p-5 mt-3">
+                <a href="#"><img src="./assets/img/category_img_03.jpg" class="rounded-circle img-fluid border"></a>
+                <h2 class="h5 text-center mt-3 mb-3">Accessories</h2>
+                <p class="text-center"><a class="btn btn-success">Go Shop</a></p>
+            </div>
+        </div>
+    </section>
+    <!-- End Categories of The Month -->
+
+
+    <!-- Start Featured Product -->
+    <section class="bg-light">
+        <div class="container py-5">
+            <div class="row text-center py-3">
+                <div class="col-lg-6 m-auto">
+                    <h1 class="h1">Featured Product</h1>
+                    <p>
+                        Reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                        Excepteur sint occaecat cupidatat non proident.
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="card h-100">
+                        <a href="shop-single.html">
+                            <img src="./assets/img/feature_prod_01.jpg" class="card-img-top" alt="...">
+                        </a>
+                        <div class="card-body">
+                            <ul class="list-unstyled d-flex justify-content-between">
+                                <li>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-muted fa fa-star"></i>
+                                    <i class="text-muted fa fa-star"></i>
+                                </li>
+                                <li class="text-muted text-right">$240.00</li>
+                            </ul>
+                            <a href="shop-single.html" class="h2 text-decoration-none text-dark">Gym Weight</a>
+                            <p class="card-text">
+                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt in culpa qui officia deserunt.
+                            </p>
+                            <p class="text-muted">Reviews (24)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="card h-100">
+                        <a href="shop-single.html">
+                            <img src="./assets/img/feature_prod_02.jpg" class="card-img-top" alt="...">
+                        </a>
+                        <div class="card-body">
+                            <ul class="list-unstyled d-flex justify-content-between">
+                                <li>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-muted fa fa-star"></i>
+                                    <i class="text-muted fa fa-star"></i>
+                                </li>
+                                <li class="text-muted text-right">$480.00</li>
+                            </ul>
+                            <a href="shop-single.html" class="h2 text-decoration-none text-dark">Cloud Nike Shoes</a>
+                            <p class="card-text">
+                                Aenean gravida dignissim finibus. Nullam ipsum diam, posuere vitae pharetra sed, commodo ullamcorper.
+                            </p>
+                            <p class="text-muted">Reviews (48)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 mb-4">
+                    <div class="card h-100">
+                        <a href="shop-single.html">
+                            <img src="./assets/img/feature_prod_03.jpg" class="card-img-top" alt="...">
+                        </a>
+                        <div class="card-body">
+                            <ul class="list-unstyled d-flex justify-content-between">
+                                <li>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-warning fa fa-star"></i>
+                                    <i class="text-warning fa fa-star"></i>
+                                </li>
+                                <li class="text-muted text-right">$360.00</li>
+                            </ul>
+                            <a href="shop-single.html" class="h2 text-decoration-none text-dark">Summer Addides Shoes</a>
+                            <p class="card-text">
+                                Curabitur ac mi sit amet diam luctus porta. Phasellus pulvinar sagittis diam, et scelerisque ipsum lobortis nec.
+                            </p>
+                            <p class="text-muted">Reviews (74)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Featured Product -->
+
+
+    <!-- Start Footer -->
+    <footer class="bg-dark" id="tempaltemo_footer">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-success border-bottom pb-3 border-light logo">Zay Shop</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt fa-fw"></i>
+                            123 Consectetur at ligula 10660
+                        </li>
+                        <li>
+                            <i class="fa fa-phone fa-fw"></i>
+                            <a class="text-decoration-none" href="tel:010-020-0340">010-020-0340</a>
+                        </li>
+                        <li>
+                            <i class="fa fa-envelope fa-fw"></i>
+                            <a class="text-decoration-none" href="mailto:info@company.com">info@company.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-light border-bottom pb-3 border-light">Products</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li><a class="text-decoration-none" href="#">Luxury</a></li>
+                        <li><a class="text-decoration-none" href="#">Sport Wear</a></li>
+                        <li><a class="text-decoration-none" href="#">Men's Shoes</a></li>
+                        <li><a class="text-decoration-none" href="#">Women's Shoes</a></li>
+                        <li><a class="text-decoration-none" href="#">Popular Dress</a></li>
+                        <li><a class="text-decoration-none" href="#">Gym Accessories</a></li>
+                        <li><a class="text-decoration-none" href="#">Sport Shoes</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-light border-bottom pb-3 border-light">Further Info</h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li><a class="text-decoration-none" href="#">Home</a></li>
+                        <li><a class="text-decoration-none" href="#">About Us</a></li>
+                        <li><a class="text-decoration-none" href="#">Shop Locations</a></li>
+                        <li><a class="text-decoration-none" href="#">FAQs</a></li>
+                        <li><a class="text-decoration-none" href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="row text-light mb-4">
+                <div class="col-12 mb-3">
+                    <div class="w-100 my-3 border-top border-light"></div>
+                </div>
+                <div class="col-auto me-auto">
+                    <ul class="list-inline text-left footer-icons">
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="http://facebook.com/"><i class="fab fa-facebook-f fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://www.instagram.com/"><i class="fab fa-instagram fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://twitter.com/"><i class="fab fa-twitter fa-lg fa-fw"></i></a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://www.linkedin.com/"><i class="fab fa-linkedin fa-lg fa-fw"></i></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-auto">
+                    <label class="sr-only" for="subscribeEmail">Email address</label>
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control bg-dark border-light" id="subscribeEmail" placeholder="Email address">
+                        <div class="input-group-text btn-success text-light">Subscribe</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-100 bg-black py-3">
+            <div class="container">
+                <div class="row pt-2">
+                    <div class="col-12">
+                        <p class="text-left text-light">
+                            Copyright &copy; 2021 Company Name 
+                            | Designed by <a rel="sponsored" href="https://templatemo.com" target="_blank">TemplateMo</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <!-- End Footer -->
+
+    <!-- Start Script -->
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/templatemo.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <!-- End Script -->
 </body>
+
 </html>

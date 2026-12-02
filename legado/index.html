@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santana Fit | Moda Fitness Feminina em Belém</title>
+<meta name="description" content="Santana Fit: moda fitness feminina em Belém-PA. Conjuntos, leggings, macacões, tops e acessórios no varejo e no atacado.">
+<meta name="theme-color" content="#0a0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Layout: palco preto com detalhes dourados; hero centrado, depois seções em grade, contato no rodapé */
+:root{
+  --bg:#0a0908; --bg2:#13110d; --line:#3a2f18;
+  --gold:#d4af5f; --gold-hi:#f1d78f; --gold-lo:#9a7a32;
+  --fg:#f4efe4; --muted:#b9ae98;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:'Jost','Helvetica Neue',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3rem);line-height:1.1}
+.gold-text{background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;letter-spacing:.04em;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 60%,var(--gold-lo));color:#17110a;border:0;cursor:pointer;font-family:var(--body);font-size:1rem}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-lo)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+
+/* topo */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(10,9,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem}
+.brand{font-family:var(--display);font-size:1.4rem;letter-spacing:.14em;text-decoration:none}
+.links{display:flex;gap:1.4rem;font-size:.9rem;letter-spacing:.06em}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--gold-hi)}
+@media(max-width:640px){.links{display:none}}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem);padding-bottom:4rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,#2a2010 0%,transparent 62%)}
+.hero .logo{width:150px;height:auto;border-radius:50%;display:block;margin:0 auto 1.2rem;box-shadow:0 0 0 1px var(--gold-lo),0 0 60px rgba(212,175,95,.18)}
+.hero h1{font-size:clamp(3rem,11vw,6rem);letter-spacing:.12em;line-height:1}
+.hero .fit{display:flex;align-items:center;justify-content:center;gap:1rem;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:600;letter-spacing:.2em;margin-top:.2rem}
+.hero .fit::before,.hero .fit::after{content:"";height:1px;width:clamp(36px,12vw,120px);background:var(--gold-lo)}
+.hero .sub{margin:1.4rem 0 2rem;color:var(--muted);letter-spacing:.3em;font-size:.8rem;text-transform:uppercase}
+.hero .cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.hero .lead{max-width:34rem;margin:0 auto 2rem;font-size:1.15rem;color:var(--fg)}
+
+section{padding-block:4.5rem;border-top:1px solid var(--line)}
+.head{display:grid;gap:.6rem;margin-bottom:2.4rem}
+
+/* sobre */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:start}
+.about p{margin:0 0 1rem;color:var(--muted)}
+.about p:first-of-type{color:var(--fg);font-size:1.2rem}
+.facts{display:grid;gap:.9rem;margin:0;padding:0;list-style:none}
+.facts li{padding:1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:var(--bg2);min-width:0}
+.facts b{display:block;font-family:var(--display);font-size:1.35rem;font-weight:600;color:var(--gold-hi)}
+.facts span{color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* coleção */
+.cats{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.cats span{padding:.45rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.card{margin:0;position:relative;overflow:hidden;border-radius:12px;background:var(--bg2);border:1px solid var(--line);aspect-ratio:3/4}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card figcaption{position:absolute;inset:auto 0 0 0;padding:2.4rem 1rem .9rem;background:linear-gradient(transparent,rgba(10,9,8,.92));font-family:var(--display);font-size:1.25rem;color:var(--gold-hi)}
+.note{margin-top:1.6rem;color:var(--muted);text-align:center}
+
+/* atendimento */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.panel{border:1px solid var(--gold-lo);border-radius:18px;padding:1.6rem;background:var(--bg2);min-width:0}
+.panel h3{font-size:1.7rem;margin-bottom:1rem;color:var(--gold-hi)}
+.hours{display:grid;gap:.9rem;margin:0}
+.hours div{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.hours div:last-child{border:0;padding:0}
+.hours dt{font-weight:500}.hours dd{margin:0;color:var(--gold);font-variant-numeric:tabular-nums}
+.hours small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:.7rem}
+.rules li{padding-left:1.4rem;position:relative;color:var(--muted)}
+.rules li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.rules b{color:var(--fg);font-weight:500}
+
+/* contato */
+.contact{text-align:center}
+.contact h2{margin-bottom:1rem}
+.contact p{max-width:34rem;margin:0 auto 1.8rem;color:var(--muted)}
+.num{display:inline-block;margin-top:1.2rem;font-size:1.3rem;letter-spacing:.06em;user-select:all;color:var(--gold-hi)}
+.mini{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem;color:var(--muted);font-size:.95rem}
+footer{padding-block:2rem;padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand gold-text" href="#inicio">SANTANA FIT</a>
+    <div class="links">
+      <a href="#sobre">Sobre</a><a href="#colecao">Coleção</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a>
+    </div>
+    <a class="btn" style="padding:.55rem 1.1rem;font-size:.9rem" href="https://wa.me/5591920081828" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <img class="logo" src="img/logo.jpg" alt="Logo Santana Fit: silhueta dourada de mulher correndo">
+    <h1 class="gold-text">SANTANA</h1>
+    <div class="fit gold-text">FIT</div>
+    <p class="sub">Moda fitness · Estilo · Bem-estar</p>
+    <p class="lead">Alta performance, conforto e estilo para o seu treino e para o seu dia a dia.</p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/5591920081828" target="_blank" rel="noopener">Fazer meu pedido</a>
+      <a class="btn ghost" href="#colecao">Ver coleção</a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div>
+      <div class="head"><span class="eyebrow">Sobre a loja</span><h2>Moda fitness feminina, feita para acompanhar você</h2></div>
+      <p>A Santana Fit reúne peças de treino pensadas para quem quer se sentir bem em movimento: conjuntos, macacões, leggings, shorts, tops, camisetas e acessórios.</p>
+      <p>Atendemos no varejo e no atacado, com entrega em Belém e regiões. Cada peça é revisada antes de sair, e as novidades chegam toda semana.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Varejo &amp; atacado</b><span>Para você e para a sua loja.</span></li>
+      <li><b>Belém, Pará</b><span>Entregamos em Belém e regiões.</span></li>
+      <li><b>Peças revisadas</b><span>Conferimos tudo antes da entrega.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="colecao">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Nossa coleção</span><h2>Escolha seu próximo look de treino</h2></div>
+    <div class="cats"><span>Conjuntos</span><span>Macacões</span><span>Leggings</span><span>Shorts</span><span>Tops</span><span>Camisetas</span><span>Jaquetas</span><span>Acessórios</span></div>
+    <div class="grid">
+      <figure class="card"><img src="img/p01.jpg" alt="Conjunto de legging e top preto com detalhes brancos" loading="lazy"><figcaption>Conjunto legging e top</figcaption></figure>
+      <figure class="card"><img src="img/p02.jpg" alt="Conjuntos de top e shorts em azul e preto" loading="lazy"><figcaption>Top e shorts</figcaption></figure>
+      <figure class="card"><img src="img/p03.jpg" alt="Macacão azul marinho" loading="lazy"><figcaption>Macacão</figcaption></figure>
+      <figure class="card"><img src="img/p04.jpg" alt="Camiseta azul clara com detalhes refletivos" loading="lazy"><figcaption>Camiseta de treino</figcaption></figure>
+      <figure class="card"><img src="img/p05.jpg" alt="Legging rosa e peças em tons de azul" loading="lazy"><figcaption>Leggings</figcaption></figure>
+      <figure class="card"><img src="img/p06.jpg" alt="Conjunto roxo de top e shorts" loading="lazy"><figcaption>Conjunto roxo</figcaption></figure>
+      <figure class="card"><img src="img/p07.jpg" alt="Conjuntos de blusa e shorts em azul, lilás e preto" loading="lazy"><figcaption>Conjuntos coloridos</figcaption></figure>
+      <figure class="card"><img src="img/p08.jpg" alt="Macacão preto com decote frente única" loading="lazy"><figcaption>Macacão pantalona</figcaption></figure>
+      <figure class="card"><img src="img/p09.jpg" alt="Jaqueta rosa de treino" loading="lazy"><figcaption>Jaquetas</figcaption></figure>
+      <figure class="card"><img src="img/p10.jpg" alt="Conjunto vinho de top e legging" loading="lazy"><figcaption>Legging e top</figcaption></figure>
+      <figure class="card"><img src="img/p11.jpg" alt="Shorts em azul, vinho, preto e branco" loading="lazy"><figcaption>Shorts</figcaption></figure>
+      <figure class="card"><img src="img/p12.jpg" alt="Camisetas de tela em várias cores" loading="lazy"><figcaption>Camisetas</figcaption></figure>
+    </div>
+    <p class="note">Quer ver mais? Acompanhe os lançamentos no Instagram <a class="gold-text" href="https://instagram.com/santanafitoficial" target="_blank" rel="noopener"><b>@santanafitoficial</b></a></p>
+  </div>
+</section>
+
+<section id="atendimento">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Atendimento</span><h2>Estamos sempre aqui para te atender</h2></div>
+    <div class="two">
+      <div class="panel">
+        <h3>Horário de atendimento</h3>
+        <dl class="hours">
+          <div><dt>Segunda a sexta<small>Não fecha para almoço</small></dt><dd>8h30 às 18h30</dd></div>
+          <div><dt>Sábado<small>Sem intervalos</small></dt><dd>9h às 17h</dd></div>
+          <div><dt>Domingo</dt><dd>Fechado</dd></div>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3>Política de troca</h3>
+        <ul class="rules">
+          <li>Trocas em até <b>7 dias</b> da compra.</li>
+          <li>Não trocamos peças <b>sem etiqueta</b>.</li>
+          <li>Não trocamos roupas <b>sujas</b> ou com <b>avarias</b> feitas pelo cliente.</li>
+          <li>Não trocamos peças em <b>promoção</b>.</li>
+          <li>Não trocamos peças de <b>atacado</b>: o produto vai revisado antes da entrega.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <span class="eyebrow">Contato</span>
+    <h2 class="gold-text">Lançamentos e pedidos</h2>
+    <p>Chame no WhatsApp para ver os valores, as cores e os tamanhos disponíveis, ou para pedir no atacado.</p>
+    <a class="btn" href="https://wa.me/5591920081828" target="_blank" rel="noopener">Chamar no WhatsApp</a><br>
+    <span class="num">(91) 92008-1828</span>
+    <div class="mini">
+      <a href="https://instagram.com/santanafitoficial" target="_blank" rel="noopener">Instagram @santanafitoficial</a>
+      <span>Belém, PA · entregamos em Belém e regiões</span>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© Santana Fit · Moda fitness feminina</div></footer>
+</body>
+</html>
