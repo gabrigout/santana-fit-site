@@ -68,10 +68,10 @@
   function botaoAdicionar(p) {
     var b;
     if (p.tamanhos.length > 1) {
-      b = el("a", "btn btn-outline-dark btn-sm", "Escolher tamanho");
+      b = el("a", "btn btn-escuro btn-sm w-100", "Escolher tamanho");
       b.href = "shop-single.html?p=" + encodeURIComponent(p.id);
     } else {
-      b = el("button", "btn btn-outline-dark btn-sm");
+      b = el("button", "btn btn-escuro btn-sm w-100");
       b.type = "button";
       b.innerHTML = '<i class="fa fa-shopping-bag me-1"></i> ';
       b.appendChild(document.createTextNode("Adicionar à sacola"));
@@ -94,7 +94,7 @@
     var g2 = el("div"), l2 = el("label", "form-label d-block", "Quantidade"); l2.htmlFor = "produto-qtd";
     var qtd = el("input", "form-control qtd-campo"); qtd.id = "produto-qtd"; qtd.type = "number"; qtd.min = 1; qtd.max = 50; qtd.value = 1;
     g2.appendChild(l2); g2.appendChild(qtd); linha.appendChild(g2);
-    var bt = el("button", "btn btn-success btn-lg"); bt.type = "submit";
+    var bt = el("button", "btn btn-escuro btn-lg"); bt.type = "submit";
     bt.innerHTML = '<i class="fa fa-shopping-bag me-1"></i> '; bt.appendChild(document.createTextNode("Adicionar à sacola"));
     linha.appendChild(bt);
     var erro = el("p", "text-danger small mb-0"); erro.hidden = true; erro.setAttribute("role", "alert");

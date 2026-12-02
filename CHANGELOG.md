@@ -3,6 +3,18 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.5.0] - 2026-12-02
+
+### Alterado
+- Nova identidade visual: Cormorant Garamond nos títulos e Montserrat no texto, menu e botões.
+- Paleta refinada (preto profundo, dourado champanhe, off-white quente) e botões arredondados sem degradê.
+- Cartões de produto redesenhados, com categoria, preço e atacado em destaque.
+- Destaque do início com chamada e botões; no celular o texto vem antes da foto.
+- Filtro de categorias em pílulas roláveis no celular.
+
+### Removido
+- Fotos duplicadas que vieram da loja Offstore (a mesma imagem repetida na galeria).
+
 ## [0.4.0] - 2026-12-02
 
 ### Adicionado

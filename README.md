@@ -21,7 +21,7 @@ A cliente monta a **sacola**, preenche nome, entrega e forma de pagamento em **F
 
 ## Como funciona
 - **Produtos:** ficam em `assets/js/produtos.js` (nome, categoria, preço de varejo e de atacado, tamanhos, tecido, descrição e fotos), importados da loja Offstore da Santana Fit. Para adicionar ou trocar uma peça, edite a lista e coloque a foto em `assets/img/produtos/`.
-- **Cores da marca:** variáveis no início de `assets/css/custom.css` (preto, dourado e off-white).
+- **Visual:** cores e fontes em variáveis no início de `assets/css/custom.css` (preto, dourado champanhe e off-white; Cormorant Garamond e Montserrat).
 - **WhatsApp:** número e mensagem em `assets/js/produtos.js` e nos botões das páginas.
 - **Sacola:** `assets/js/sacola.js`. Atacado a partir de 3 peças (pode misturar), +10% no crédito e +5% no débito, configurados em `produtos.js`. A sacola fica só no navegador da cliente.
 - **Modo demonstração:** com `demonstracao: true` em `assets/js/produtos.js`, o site mostra endereço, e-mail e depoimentos **de exemplo**, com uma faixa de aviso no topo. Ao receber os dados reais, troque os valores e mude para `false`.

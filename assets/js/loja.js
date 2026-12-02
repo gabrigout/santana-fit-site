@@ -28,21 +28,25 @@
   var cartao = function (p, colClass) {
     var col = el("div", colClass + " produto");
     col.setAttribute("data-cat", p.categoria);
-    var card = el("div", "card h-100 mb-4 product-wap rounded-0");
+    var card = el("div", "cartao h-100");
     var a = el("a"); a.href = link(p);
-    var img = el("img", "card-img-top rounded-0 foto-produto");
+    a.className = "cartao-foto";
+    var img = el("img", "foto-produto");
     img.src = foto(p); img.alt = p.nome; img.loading = "lazy";
     a.appendChild(img); card.appendChild(a);
-    var body = el("div", "card-body d-flex flex-column");
-    var nome = el("a", "h3 text-decoration-none text-dark", p.nome); nome.href = link(p);
+    var body = el("div", "cartao-corpo");
+    body.appendChild(el("p", "cartao-cat", p.categoria));
+    var nome = el("a", "cartao-nome", p.nome); nome.href = link(p);
     body.appendChild(nome);
-    body.appendChild(el("p", "text-muted mb-1", p.categoria));
-    var preco = el("p", "preco mb-0", real(p.preco));
-    body.appendChild(preco);
-    if (p.atacado) body.appendChild(el("p", "small text-muted mb-2", "Atacado: " + real(p.atacado) + " (3+ peças)"));
-    var acoes = el("div", "mt-auto d-grid gap-2");
+    var precos = el("p", "cartao-precos");
+    precos.appendChild(el("span", "cartao-preco", real(p.preco)));
+    if (p.atacado) precos.appendChild(el("span", "cartao-atacado", "Atacado " + real(p.atacado)));
+    body.appendChild(precos);
+    var acoes = el("div", "cartao-acoes");
     if (window.Sacola) acoes.appendChild(window.Sacola.botaoAdicionar(p));
-    acoes.appendChild(botaoWhatsApp(p, "btn-sm"));
+    var wz = el("a", "cartao-whats"); wz.href = linkWhatsApp(p.nome); wz.target = "_blank"; wz.rel = "noopener";
+    wz.innerHTML = '<i class="fab fa-whatsapp"></i> '; wz.appendChild(document.createTextNode("Pedir pelo WhatsApp"));
+    acoes.appendChild(wz);
     body.appendChild(acoes);
     card.appendChild(body); col.appendChild(card);
     return col;
@@ -150,12 +154,13 @@
       outros.filter(function (x) { return x.categoria === p.categoria; })
         .concat(outros.filter(function (x) { return x.categoria !== p.categoria; }))
         .slice(0, 4).forEach(function (r) {
-          var col = el("div", "col-6 col-md-3 mb-4"), card = el("div", "card h-100 product-wap rounded-0");
-          var a = el("a"); a.href = link(r);
-          var i = el("img", "card-img-top rounded-0 foto-produto"); i.src = foto(r); i.alt = r.nome; i.loading = "lazy";
+          var col = el("div", "col-6 col-md-3 mb-4"), card = el("div", "cartao h-100");
+          var a = el("a", "cartao-foto"); a.href = link(r);
+          var i = el("img", "foto-produto"); i.src = foto(r); i.alt = r.nome; i.loading = "lazy";
           a.appendChild(i); card.appendChild(a);
-          var b = el("div", "card-body"), n = el("a", "h5 text-decoration-none text-dark", r.nome); n.href = link(r);
-          b.appendChild(n); b.appendChild(el("p", "text-muted mb-0", real(r.preco)));
+          var b = el("div", "cartao-corpo"), n = el("a", "cartao-nome", r.nome); n.href = link(r);
+          b.appendChild(el("p", "cartao-cat", r.categoria)); b.appendChild(n);
+          var pr = el("p", "cartao-precos"); pr.appendChild(el("span", "cartao-preco", real(r.preco))); b.appendChild(pr);
           card.appendChild(b); col.appendChild(card); rel.appendChild(col);
         });
     }

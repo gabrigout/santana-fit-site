@@ -59,12 +59,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Short e top em suplex.",
-      "fotos": [
-        "conjunto-aliny-1.webp",
-        "conjunto-aliny-2.webp",
-        "conjunto-aliny-3.webp",
-        "conjunto-aliny-4.webp"
-      ],
+      "fotos": ["conjunto-aliny-1.webp", "conjunto-aliny-3.webp"],
       "destaque": false
     },
     {
@@ -78,13 +73,8 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Conjunto de short e top em suplex.",
-      "fotos": [
-        "conjunto-joy-1.webp",
-        "conjunto-joy-2.webp",
-        "conjunto-joy-3.webp",
-        "conjunto-joy-4.webp"
-      ],
-      "destaque": false
+      "fotos": ["conjunto-joy-1.webp", "conjunto-joy-3.webp"],
+      "destaque": true
     },
     {
       "id": "conjunto-lily",
@@ -97,12 +87,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Conjunto de short e regata em suplex.",
-      "fotos": [
-        "conjunto-lily-1.webp",
-        "conjunto-lily-2.webp",
-        "conjunto-lily-3.webp",
-        "conjunto-lily-4.webp"
-      ],
+      "fotos": ["conjunto-lily-1.webp", "conjunto-lily-3.webp"],
       "destaque": false
     },
     {
@@ -116,12 +101,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Conjunto bicolor em suplex grosso.",
-      "fotos": [
-        "conjunto-marcia-bicolor-1.webp",
-        "conjunto-marcia-bicolor-2.webp",
-        "conjunto-marcia-bicolor-3.webp",
-        "conjunto-marcia-bicolor-4.webp"
-      ],
+      "fotos": ["conjunto-marcia-bicolor-1.webp", "conjunto-marcia-bicolor-3.webp"],
       "destaque": true
     },
     {
@@ -135,12 +115,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Conjunto com bojo, em suplex grosso.",
-      "fotos": [
-        "conjunto-sandy-1.webp",
-        "conjunto-sandy-2.webp",
-        "conjunto-sandy-3.webp",
-        "conjunto-sandy-4.webp"
-      ],
+      "fotos": ["conjunto-sandy-1.webp", "conjunto-sandy-3.webp"],
       "destaque": false
     },
     {
@@ -154,12 +129,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Legging e top em suplex.",
-      "fotos": [
-        "conjunto-legging-luciana-1.webp",
-        "conjunto-legging-luciana-2.webp",
-        "conjunto-legging-luciana-3.webp",
-        "conjunto-legging-luciana-4.webp"
-      ],
+      "fotos": ["conjunto-legging-luciana-1.webp", "conjunto-legging-luciana-3.webp"],
       "destaque": false
     },
     {
@@ -173,12 +143,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Conjunto de legging e top com acabamento em viés, em suplex.",
-      "fotos": [
-        "conjunto-legging-vies-1.webp",
-        "conjunto-legging-vies-2.webp",
-        "conjunto-legging-vies-3.webp",
-        "conjunto-legging-vies-4.webp"
-      ],
+      "fotos": ["conjunto-legging-vies-1.webp", "conjunto-legging-vies-3.webp"],
       "destaque": true
     },
     {
@@ -192,12 +157,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Camiseta regata com bolso (modelo Taty), em suplex.",
-      "fotos": [
-        "camiseta-1.webp",
-        "camiseta-2.webp",
-        "camiseta-3.webp",
-        "camiseta-4.webp"
-      ],
+      "fotos": ["camiseta-1.webp", "camiseta-3.webp"],
       "destaque": false
     },
     {
@@ -213,10 +173,7 @@ window.SANTANA = {
       ],
       "tecido": "Poliamida",
       "descricao": "Camisa dryfit importada, em poliamida.",
-      "fotos": [
-        "camiseta-dryfit-1.webp",
-        "camiseta-dryfit-2.webp"
-      ],
+      "fotos": ["camiseta-dryfit-1.webp"],
       "destaque": false
     },
     {
@@ -230,12 +187,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Camiseta em suplex.",
-      "fotos": [
-        "camiseta-suanny-1.webp",
-        "camiseta-suanny-2.webp",
-        "camiseta-suanny-3.webp",
-        "camiseta-suanny-4.webp"
-      ],
+      "fotos": ["camiseta-suanny-1.webp", "camiseta-suanny-3.webp"],
       "destaque": false
     },
     {
@@ -249,12 +201,7 @@ window.SANTANA = {
       ],
       "tecido": "Tule",
       "descricao": "Camiseta em tule.",
-      "fotos": [
-        "camiseta-tule-1.webp",
-        "camiseta-tule-2.webp",
-        "camiseta-tule-3.webp",
-        "camiseta-tule-4.webp"
-      ],
+      "fotos": ["camiseta-tule-1.webp", "camiseta-tule-3.webp"],
       "destaque": false
     },
     {
@@ -269,11 +216,8 @@ window.SANTANA = {
       "tecido": "Poliamida",
       "descricao": "Macacão flair (pantalona) em poliamida.",
       "nota": "Somente na cor preta.",
-      "fotos": [
-        "macacao-flair-cris-1.webp",
-        "macacao-flair-cris-2.webp"
-      ],
-      "destaque": true
+      "fotos": ["macacao-flair-cris-1.webp"],
+      "destaque": false
     },
     {
       "id": "macacao-kaila",
@@ -286,12 +230,7 @@ window.SANTANA = {
       ],
       "tecido": "Poliamida",
       "descricao": "Macacão canelado importado, em poliamida.",
-      "fotos": [
-        "macacao-kaila-1.webp",
-        "macacao-kaila-2.webp",
-        "macacao-kaila-3.webp",
-        "macacao-kaila-4.webp"
-      ],
+      "fotos": ["macacao-kaila-1.webp", "macacao-kaila-3.webp"],
       "destaque": false
     },
     {
@@ -305,12 +244,7 @@ window.SANTANA = {
       ],
       "tecido": "Canelado",
       "descricao": "Legging canelada premium.",
-      "fotos": [
-        "calca-legging-canelado-1.webp",
-        "calca-legging-canelado-2.webp",
-        "calca-legging-canelado-3.webp",
-        "calca-legging-canelado-4.webp"
-      ],
+      "fotos": ["calca-legging-canelado-1.webp", "calca-legging-canelado-3.webp"],
       "destaque": false
     },
     {
@@ -326,10 +260,7 @@ window.SANTANA = {
       ],
       "tecido": "Dryfit",
       "descricao": "Jaqueta fitness em poliamida (tecido dryfit).",
-      "fotos": [
-        "jaqueta-fitness-gringa-1.webp",
-        "jaqueta-fitness-gringa-2.webp"
-      ],
+      "fotos": ["jaqueta-fitness-gringa-1.webp"],
       "destaque": false
     },
     {
@@ -344,12 +275,7 @@ window.SANTANA = {
       ],
       "tecido": "Tactel e poliamida",
       "descricao": "Short duplo de corrida, em tactel e poliamida.",
-      "fotos": [
-        "short-duplos-corrida-1.webp",
-        "short-duplos-corrida-2.webp",
-        "short-duplos-corrida-3.webp",
-        "short-duplos-corrida-4.webp"
-      ],
+      "fotos": ["short-duplos-corrida-1.webp", "short-duplos-corrida-3.webp"],
       "destaque": false
     },
     {
@@ -363,12 +289,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Short pedal em suplex.",
-      "fotos": [
-        "short-pedal-yasmin-1.webp",
-        "short-pedal-yasmin-2.webp",
-        "short-pedal-yasmin-3.webp",
-        "short-pedal-yasmin-4.webp"
-      ],
+      "fotos": ["short-pedal-yasmin-1.webp", "short-pedal-yasmin-3.webp"],
       "destaque": false
     },
     {
@@ -382,10 +303,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Bermuda plus size com bolso (modelo Simone), em suplex.",
-      "fotos": [
-        "short-pedal-plus-1.webp",
-        "short-pedal-plus-2.webp"
-      ],
+      "fotos": ["short-pedal-plus-1.webp", "short-pedal-plus-2.webp"],
       "destaque": false
     },
     {
@@ -399,10 +317,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Shortinho em suplex.",
-      "fotos": [
-        "shortinho-1.webp",
-        "shortinho-2.webp"
-      ],
+      "fotos": ["shortinho-1.webp"],
       "destaque": false
     },
     {
@@ -416,10 +331,7 @@ window.SANTANA = {
       ],
       "tecido": "Suplex",
       "descricao": "Top em suplex.",
-      "fotos": [
-        "top-cynthia-1.webp",
-        "top-cynthia-2.webp"
-      ],
+      "fotos": ["top-cynthia-1.webp"],
       "destaque": false
     },
     {
@@ -430,10 +342,7 @@ window.SANTANA = {
       "atacado": 24.99,
       "tamanhos": [],
       "descricao": "Fragrância sofisticada, suave, frutal e com glitter. Body splash 200 ml.",
-      "fotos": [
-        "body-splash-belkit-1.webp",
-        "body-splash-belkit-2.webp"
-      ],
+      "fotos": ["body-splash-belkit-1.webp"],
       "destaque": false
     },
     {
@@ -444,10 +353,7 @@ window.SANTANA = {
       "atacado": 24.99,
       "tamanhos": [],
       "descricao": "Fragrância sofisticada, suave, frutal e com glitter. Body splash 200 ml.",
-      "fotos": [
-        "bodysplash-destemida-1.webp",
-        "bodysplash-destemida-2.webp"
-      ],
+      "fotos": ["bodysplash-destemida-1.webp"],
       "destaque": false
     },
     {
@@ -458,10 +364,7 @@ window.SANTANA = {
       "atacado": 24.99,
       "tamanhos": [],
       "descricao": "Fragrância sofisticada, suave, frutal e com glitter. Body splash 200 ml.",
-      "fotos": [
-        "bodysplash-belkit-cereja-e-avela-1.webp",
-        "bodysplash-belkit-cereja-e-avela-2.webp"
-      ],
+      "fotos": ["bodysplash-belkit-cereja-e-avela-1.webp"],
       "destaque": false
     },
     {
@@ -472,10 +375,7 @@ window.SANTANA = {
       "atacado": 24.99,
       "tamanhos": [],
       "descricao": "Fragrância sofisticada, moderna, discreta. Body splash 200 ml.",
-      "fotos": [
-        "bodysplash-webe-212-1.webp",
-        "bodysplash-webe-212-2.webp"
-      ],
+      "fotos": ["bodysplash-webe-212-1.webp"],
       "destaque": false
     },
     {
@@ -486,10 +386,7 @@ window.SANTANA = {
       "atacado": 24.99,
       "tamanhos": [],
       "descricao": "Fragrância floral, sensual e marcante. Body splash 200 ml.",
-      "fotos": [
-        "bodysplash-webe-velvet-secrets-1.webp",
-        "bodysplash-webe-velvet-secrets-2.webp"
-      ],
+      "fotos": ["bodysplash-webe-velvet-secrets-1.webp"],
       "destaque": false
     },
     {
@@ -500,10 +397,7 @@ window.SANTANA = {
       "atacado": 24.99,
       "tamanhos": [],
       "descricao": "Fragrância elegante, suave e minimalista. Body splash 200 ml.",
-      "fotos": [
-        "bodysplash-webe-jadore-1.webp",
-        "bodysplash-webe-jadore-2.webp"
-      ],
+      "fotos": ["bodysplash-webe-jadore-1.webp"],
       "destaque": false
     }
   ]
