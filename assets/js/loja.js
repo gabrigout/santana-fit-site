@@ -1,128 +1,163 @@
-/* Santana Fit - comportamento das páginas (lê os dados de produtos.js) */
+/* Santana Fit - monta as páginas a partir de assets/js/produtos.js */
 (function () {
   var S = window.SANTANA, lista = S.produtos, demo = S.demonstracao === true;
   var porId = {};
   lista.forEach(function (p) { porId[p.id] = p; });
 
-  var foto = function (p) { return "assets/img/produtos/" + p.foto; };
-  var link = function (p) { return "shop-single.html?p=" + encodeURIComponent(p.id); };
   var real = function (v) { return "R$ " + v.toFixed(2).replace(".", ","); };
-  var texto = function (id, t) { var el = document.getElementById(id); if (el) { el.textContent = t; el.hidden = false; } return el; };
+  var foto = function (p, i) { return "assets/img/produtos/" + p.fotos[i || 0]; };
+  var link = function (p) { return "shop-single.html?p=" + encodeURIComponent(p.id); };
+  var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
-  // Mensagem pronta com o nome do produto
   var linkWhatsApp = function (nome) {
-    var msg = "Olá! Vi o produto *" + nome + "* no site da Santana Fit e quero saber valores, cores e tamanhos disponíveis.";
+    var msg = "Olá! Vi o produto *" + nome + "* no site da Santana Fit e quero fazer um pedido.";
     return "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(msg);
+  };
+  var botaoWhatsApp = function (p, cls) {
+    var a = el("a", "btn btn-success " + (cls || ""));
+    a.href = linkWhatsApp(p.nome); a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<i class="fab fa-whatsapp me-1"></i> ';
+    a.appendChild(document.createTextNode("Comprar pelo WhatsApp"));
+    return a;
+  };
+
+  // Disponível para a sacola (sacola.js)
+  window.SantanaLoja = { porId: porId, real: real, foto: foto, link: link, linkWhatsApp: linkWhatsApp };
+
+  // Cartão de produto (Coleção e destaques)
+  var cartao = function (p, colClass) {
+    var col = el("div", colClass + " produto");
+    col.setAttribute("data-cat", p.categoria);
+    var card = el("div", "card h-100 mb-4 product-wap rounded-0");
+    var a = el("a"); a.href = link(p);
+    var img = el("img", "card-img-top rounded-0 foto-produto");
+    img.src = foto(p); img.alt = p.nome; img.loading = "lazy";
+    a.appendChild(img); card.appendChild(a);
+    var body = el("div", "card-body d-flex flex-column");
+    var nome = el("a", "h3 text-decoration-none text-dark", p.nome); nome.href = link(p);
+    body.appendChild(nome);
+    body.appendChild(el("p", "text-muted mb-1", p.categoria));
+    var preco = el("p", "preco mb-0", real(p.preco));
+    body.appendChild(preco);
+    if (p.atacado) body.appendChild(el("p", "small text-muted mb-2", "Atacado: " + real(p.atacado) + " (3+ peças)"));
+    var acoes = el("div", "mt-auto d-grid gap-2");
+    if (window.Sacola) acoes.appendChild(window.Sacola.botaoAdicionar(p));
+    acoes.appendChild(botaoWhatsApp(p, "btn-sm"));
+    body.appendChild(acoes);
+    card.appendChild(body); col.appendChild(card);
+    return col;
   };
 
   // Modo demonstração: faixa de aviso e dados de exemplo
   if (demo) {
-    var aviso = document.createElement("div");
-    aviso.className = "aviso-demo";
+    var aviso = el("div", "aviso-demo", "Versão de demonstração: endereço, e-mail e depoimentos são exemplos.");
     aviso.setAttribute("role", "note");
-    aviso.textContent = "Versão de demonstração: preços, tamanhos, cores, endereço, e-mail e depoimentos são exemplos.";
     document.body.insertBefore(aviso, document.body.firstChild);
-
-    document.querySelectorAll(".preco[data-id]").forEach(function (el) {
-      var p = porId[el.getAttribute("data-id")];
-      if (p && p.preco) el.textContent = real(p.preco);
-    });
-    document.querySelectorAll(".tamanhos[data-id]").forEach(function (el) {
-      var p = porId[el.getAttribute("data-id")];
-      if (p && p.tamanhos) { el.textContent = "Tamanhos: " + p.tamanhos.join(", "); el.hidden = false; }
-    });
-    document.querySelectorAll(".rodape-endereco").forEach(function (el) { el.textContent = S.loja.endereco; });
-
+    document.querySelectorAll(".rodape-endereco").forEach(function (e) { e.textContent = S.loja.endereco; });
     var end = document.getElementById("contato-endereco");
-    if (end) end.innerHTML = "";
-    if (end) { end.appendChild(document.createTextNode(S.loja.endereco)); end.appendChild(document.createElement("br")); end.appendChild(document.createTextNode(S.loja.tipo + ".")); }
-    texto("contato-email", S.loja.email);
-    texto("sobre-loja", S.loja.tipo + ". Pagamento: " + S.loja.pagamento + ".");
-
+    if (end) { end.textContent = ""; end.appendChild(document.createTextNode(S.loja.endereco)); end.appendChild(el("br")); end.appendChild(document.createTextNode(S.loja.tipo + ".")); }
+    var em = document.getElementById("contato-email"); if (em) { em.textContent = S.loja.email; em.hidden = false; }
+    var sl = document.getElementById("sobre-loja"); if (sl) { sl.textContent = S.loja.tipo + "."; sl.hidden = false; }
     var dep = document.getElementById("lista-depoimentos");
     if (dep && S.depoimentos.length) {
       S.depoimentos.forEach(function (d) {
-        var col = document.createElement("div");
-        col.className = "col-md-4";
-        var card = document.createElement("figure");
-        card.className = "h-100 p-4 border bg-white mb-0";
-        var q = document.createElement("blockquote"); q.className = "mb-3"; q.textContent = "“" + d.texto + "”";
-        var c = document.createElement("figcaption"); c.className = "text-success"; c.textContent = d.nome;
-        card.appendChild(q); card.appendChild(c); col.appendChild(card); dep.appendChild(col);
+        var col = el("div", "col-md-4"), fig = el("figure", "h-100 p-4 border bg-white mb-0");
+        fig.appendChild(el("blockquote", "mb-3", "“" + d.texto + "”"));
+        fig.appendChild(el("figcaption", "text-success", d.nome));
+        col.appendChild(fig); dep.appendChild(col);
       });
       document.getElementById("depoimentos").hidden = false;
     }
   }
 
-  // Coleção: filtro por categoria
-  var filtros = document.querySelectorAll("[data-filtro]");
-  if (filtros.length) {
-    var itens = document.querySelectorAll(".produto");
+  // Início: destaques
+  var dest = document.getElementById("destaques");
+  if (dest) {
+    lista.filter(function (p) { return p.destaque; }).slice(0, 3).forEach(function (p) {
+      dest.appendChild(cartao(p, "col-12 col-md-4 mb-4"));
+    });
+  }
+
+  // Coleção: lista, categorias e filtro
+  var grade = document.getElementById("lista-produtos");
+  if (grade) {
+    grade.textContent = "";
+    lista.forEach(function (p) { grade.appendChild(cartao(p, "col-6 col-md-4 mb-4")); });
+    var menu = document.getElementById("lista-categorias");
+    ["Todos"].concat(S.categorias).forEach(function (c) {
+      var li = el("li", "pb-2"), a = el("a", "h3 text-decoration-none text-dark filtro-link", c);
+      a.href = "#"; a.setAttribute("data-filtro", c); li.appendChild(a); menu.appendChild(li);
+    });
+    var filtros = menu.querySelectorAll("[data-filtro]");
+    var itens = grade.querySelectorAll(".produto");
     var contador = document.getElementById("contador");
     var aplicar = function (cat) {
       var n = 0;
-      itens.forEach(function (el) {
-        var ok = cat === "Todos" || el.getAttribute("data-cat") === cat;
-        el.hidden = !ok; if (ok) n++;
-      });
-      filtros.forEach(function (a) {
-        a.classList.toggle("ativo", a.getAttribute("data-filtro") === cat);
-      });
+      itens.forEach(function (e) { var ok = cat === "Todos" || e.getAttribute("data-cat") === cat; e.hidden = !ok; if (ok) n++; });
+      filtros.forEach(function (a) { a.classList.toggle("ativo", a.getAttribute("data-filtro") === cat); });
       if (contador) contador.textContent = n + (n === 1 ? " produto" : " produtos");
     };
-    filtros.forEach(function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); aplicar(a.getAttribute("data-filtro")); });
-    });
+    filtros.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); aplicar(a.getAttribute("data-filtro")); }); });
     var inicial = new URLSearchParams(location.search).get("cat");
-    aplicar(inicial && Array.prototype.some.call(filtros, function (a) { return a.getAttribute("data-filtro") === inicial; }) ? inicial : "Todos");
+    aplicar(inicial && S.categorias.indexOf(inicial) >= 0 ? inicial : "Todos");
   }
 
-  // Produto: preenche a página com o item escolhido na URL (?p=...)
+  // Produto
   var alvo = document.getElementById("produto-detalhe");
   if (alvo) {
-    var id = new URLSearchParams(location.search).get("p");
-    var p = porId[id] || lista[0];
+    var p = porId[new URLSearchParams(location.search).get("p")] || lista[0];
     document.title = "Santana Fit | " + p.nome;
     var img = document.getElementById("produto-foto");
     img.src = foto(p); img.alt = p.nome;
+    var minis = document.getElementById("produto-miniaturas");
+    if (minis && p.fotos.length > 1) {
+      p.fotos.forEach(function (f, i) {
+        var b = el("button", "miniatura" + (i === 0 ? " ativa" : ""));
+        b.type = "button"; b.setAttribute("aria-label", "Foto " + (i + 1) + " de " + p.nome);
+        var t = el("img"); t.src = foto(p, i); t.alt = ""; b.appendChild(t);
+        b.addEventListener("click", function () {
+          img.src = foto(p, i);
+          minis.querySelectorAll(".miniatura").forEach(function (x) { x.classList.remove("ativa"); });
+          b.classList.add("ativa");
+        });
+        minis.appendChild(b);
+      });
+    }
     document.getElementById("produto-nome").textContent = p.nome;
     document.getElementById("produto-categoria").textContent = p.categoria;
     document.getElementById("produto-descricao").textContent = p.descricao;
-    alvo.setAttribute("data-produto", p.nome);
-
-    if (demo) {
-      if (p.preco) texto("produto-preco", real(p.preco));
-      var info = document.getElementById("produto-info");
-      if (info) {
-        info.innerHTML = "";
-        [["Tamanhos", p.tamanhos.join(", ")], ["Cores", p.cores.join(", ")], ["Pagamento", S.loja.pagamento],
-         ["Entrega", "Belém e regiões. Varejo e atacado."]].forEach(function (l) {
-          var li = document.createElement("li"), b = document.createElement("strong");
-          b.textContent = l[0] + ": "; li.appendChild(b); li.appendChild(document.createTextNode(l[1])); info.appendChild(li);
-        });
-      }
-    }
-
+    var pr = document.getElementById("produto-preco"); pr.textContent = real(p.preco); pr.hidden = false;
+    var info = document.getElementById("produto-info");
+    info.textContent = "";
+    var linhas = [];
+    if (p.atacado) linhas.push(["Atacado", real(p.atacado) + " a partir de " + S.atacadoMinimo + " peças (pode misturar o catálogo)"]);
+    if (p.tamanhos.length) linhas.push(["Tamanho", p.tamanhos.join(", ")]);
+    if (p.tecido) linhas.push(["Tecido", p.tecido]);
+    if (p.nota) linhas.push(["Observação", p.nota]);
+    linhas.push(["Pagamento", "Pix ou dinheiro: valor do anúncio. Cartão: +10% no crédito, +5% no débito."]);
+    linhas.push(["Entrega", "Belém e regiões, a combinar."]);
+    linhas.forEach(function (l) {
+      var li = el("li"); li.appendChild(el("strong", null, l[0] + ": ")); li.appendChild(document.createTextNode(l[1])); info.appendChild(li);
+    });
     var acoes = document.getElementById("produto-acoes");
-    if (acoes) {
-      acoes.innerHTML = '<div class="col-auto"><a class="btn btn-success btn-lg" target="_blank" rel="noopener" href="' +
-        linkWhatsApp(p.nome) + '"><i class="fab fa-whatsapp me-1"></i> Comprar pelo WhatsApp</a></div>';
-    }
+    acoes.textContent = "";
+    if (window.Sacola) acoes.appendChild(window.Sacola.formularioProduto(p));
+    var c = el("div", "col-auto mt-2"); c.appendChild(botaoWhatsApp(p, "btn-lg")); acoes.appendChild(c);
 
     var rel = document.getElementById("relacionados");
     if (rel) {
       var outros = lista.filter(function (x) { return x.id !== p.id; });
-      var mesma = outros.filter(function (x) { return x.categoria === p.categoria; });
-      var resto = outros.filter(function (x) { return x.categoria !== p.categoria; });
-      mesma.concat(resto).slice(0, 4).forEach(function (r) {
-        var col = document.createElement("div");
-        col.className = "col-6 col-md-3 mb-4";
-        col.innerHTML = '<div class="card h-100 product-wap rounded-0"><a href="' + link(r) + '">' +
-          '<img class="card-img-top rounded-0 foto-produto" src="' + foto(r) + '" alt="' + r.nome + '"></a>' +
-          '<div class="card-body"><a href="' + link(r) + '" class="h5 text-decoration-none text-dark">' + r.nome +
-          '</a><p class="text-muted mb-0">' + r.categoria + (demo && r.preco ? " · " + real(r.preco) : "") + '</p></div></div>';
-        rel.appendChild(col);
-      });
+      outros.filter(function (x) { return x.categoria === p.categoria; })
+        .concat(outros.filter(function (x) { return x.categoria !== p.categoria; }))
+        .slice(0, 4).forEach(function (r) {
+          var col = el("div", "col-6 col-md-3 mb-4"), card = el("div", "card h-100 product-wap rounded-0");
+          var a = el("a"); a.href = link(r);
+          var i = el("img", "card-img-top rounded-0 foto-produto"); i.src = foto(r); i.alt = r.nome; i.loading = "lazy";
+          a.appendChild(i); card.appendChild(a);
+          var b = el("div", "card-body"), n = el("a", "h5 text-decoration-none text-dark", r.nome); n.href = link(r);
+          b.appendChild(n); b.appendChild(el("p", "text-muted mb-0", real(r.preco)));
+          card.appendChild(b); col.appendChild(card); rel.appendChild(col);
+        });
     }
   }
 })();
