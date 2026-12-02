@@ -1,3 +1,82 @@
 /*
-Custom Css
+  Santana Fit - cores da marca
+  Este arquivo vem depois do templatemo.css e sobrescreve as cores do template.
+  Para mudar a paleta, altere só as variáveis abaixo.
 */
+:root {
+  --sf-black: #0a0908;
+  --sf-black-2: #13110d;
+  --sf-gold: #d4af5f;        /* dourado para fundos escuros */
+  --sf-gold-hi: #f1d78f;
+  --sf-gold-lo: #9a7a32;
+  --sf-gold-text: #8a6a1f;   /* dourado escuro: texto sobre fundo claro (contraste) */
+  --sf-cream: #f4efe4;
+  --sf-line: #3a2f18;
+}
+
+/* Utilitários do template */
+.text-success { color: var(--sf-gold-text) !important; }
+.bg-success { background-color: var(--sf-gold) !important; color: var(--sf-black) !important; }
+.bg-dark { background-color: var(--sf-black-2) !important; }
+.bg-black { background-color: var(--sf-black) !important; }
+.bg-light { background-color: var(--sf-cream) !important; }
+.text-light { color: var(--sf-cream) !important; }
+.text-warning { color: var(--sf-gold) !important; }
+
+/* Botões */
+.btn-success {
+  background: linear-gradient(180deg, var(--sf-gold-hi), var(--sf-gold) 60%, var(--sf-gold-lo)) !important;
+  border-color: var(--sf-gold-lo) !important;
+  color: var(--sf-black) !important;
+  font-weight: 500;
+}
+.btn-success:hover, .btn-success:focus {
+  background: var(--sf-gold-hi) !important;
+  border-color: var(--sf-gold) !important;
+  color: var(--sf-black) !important;
+}
+.btn-success:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--sf-gold-hi);
+  outline-offset: 2px;
+}
+
+/* Menu: faixa preta, marca dourada, links claros */
+.navbar.shadow { background: var(--sf-black) !important; border-bottom: 1px solid var(--sf-line); }
+.navbar.shadow .navbar-brand { color: var(--sf-gold) !important; letter-spacing: .08em; }
+#templatemo_main_nav a { color: var(--sf-cream); }
+#templatemo_main_nav a:hover { color: var(--sf-gold-hi); }
+.navbar.shadow .text-dark { color: var(--sf-cream) !important; }
+.navbar.shadow .navbar-toggler-icon { filter: invert(1); }
+#templatemo_nav_top { background: var(--sf-black-2) !important; border-bottom: 1px solid var(--sf-line); }
+
+/* Links e destaques */
+.pagination .page-link:hover, .pagination .page-link.active {
+  background-color: var(--sf-gold);
+  color: var(--sf-black);
+}
+.shop-top-menu a:hover { color: var(--sf-gold-text) !important; }
+.services-icon-wap:hover { background: var(--sf-gold); }
+.services-icon-wap:hover, .services-icon-wap:hover i { color: var(--sf-black); }
+.templatemo-accordion a:hover { color: var(--sf-gold-text); }
+
+/* Carrossel da página inicial */
+#template-mo-zay-hero-carousel { background: var(--sf-black) !important; color: var(--sf-cream); }
+#template-mo-zay-hero-carousel .text-success { color: var(--sf-gold) !important; }
+#template-mo-zay-hero-carousel .h1,
+#template-mo-zay-hero-carousel .h2,
+#template-mo-zay-hero-carousel p { color: var(--sf-cream); }
+#template-mo-zay-hero-carousel .h1.text-success,
+#template-mo-zay-hero-carousel h1.text-success { color: var(--sf-gold) !important; }
+#template-mo-zay-hero-carousel .carousel-indicators li { background-color: var(--sf-gold); }
+#template-mo-zay-hero-carousel .carousel-control-next i,
+#template-mo-zay-hero-carousel .carousel-control-prev i { color: var(--sf-gold) !important; }
+
+/* Rodapé */
+#tempaltemo_footer { background: var(--sf-black-2) !important; border-top: 1px solid var(--sf-line); }
+#tempaltemo_footer .text-success { color: var(--sf-gold) !important; border-color: var(--sf-line) !important; }
+#tempaltemo_footer a { color: var(--sf-cream); }
+#tempaltemo_footer a:hover { color: var(--sf-gold-hi); }
+#tempaltemo_footer .bg-black { border-top: 1px solid var(--sf-line); }
+
+/* Formulários */
+.form-control:focus { border-color: var(--sf-gold); box-shadow: 0 0 0 .2rem rgba(212, 175, 95, .25); }
