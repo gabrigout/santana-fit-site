@@ -89,3 +89,6 @@
 .product-wap .card-body .h3 { font-size: 22px !important; }
 .text-muted { color: #6f6657 !important; }
 .produto .product-wap { height: calc(100% - 1.5rem); }
+
+/* Cor dos links (Bootstrap 5.3) */
+:root { --bs-link-color-rgb: 138, 106, 31; --bs-link-hover-color-rgb: 154, 122, 50; }

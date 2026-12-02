@@ -2,6 +2,11 @@
 (function () {
   var S = window.SANTANA, lista = S.produtos;
   var foto = function (p) { return "assets/img/produtos/" + p.foto; };
+  // Mensagem pronta com o nome do produto
+  var linkWhatsApp = function (nome) {
+    var msg = "Olá! Vi o produto *" + nome + "* no site da Santana Fit e quero saber valores, cores e tamanhos disponíveis.";
+    return "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(msg);
+  };
   var link = function (p) { return "shop-single.html?p=" + encodeURIComponent(p.id); };
 
   // Coleção: filtro por categoria
@@ -38,6 +43,12 @@
     document.getElementById("produto-categoria").textContent = p.categoria;
     document.getElementById("produto-descricao").textContent = p.descricao;
     alvo.setAttribute("data-produto", p.nome);
+
+    var acoes = document.getElementById("produto-acoes");
+    if (acoes) {
+      acoes.innerHTML = '<div class="col-auto"><a class="btn btn-success btn-lg" target="_blank" rel="noopener" href="' +
+        linkWhatsApp(p.nome) + '"><i class="fab fa-whatsapp me-1"></i> Comprar pelo WhatsApp</a></div>';
+    }
 
     var rel = document.getElementById("relacionados");
     if (rel) {
