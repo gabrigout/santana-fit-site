@@ -46,7 +46,7 @@
 #templatemo_main_nav a { color: var(--sf-cream); }
 #templatemo_main_nav a:hover { color: var(--sf-gold-hi); }
 .navbar.shadow .text-dark { color: var(--sf-cream) !important; }
-.navbar.shadow .navbar-toggler-icon { filter: invert(1); }
+.navbar.shadow .navbar-toggler { border-color: var(--sf-gold-lo); }
 #templatemo_nav_top { background: var(--sf-black-2) !important; border-bottom: 1px solid var(--sf-line); }
 
 /* Links e destaques */
