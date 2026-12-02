@@ -118,3 +118,38 @@
 .miniatura.ativa, .miniatura:hover { border-color: var(--sf-gold); }
 .preco { font-weight: 500 !important; color: var(--sf-gold-text); }
 .product-wap .card-body .h3 { font-size: 20px !important; }
+
+/* Sacola */
+.icone-sacola { color: var(--sf-cream) !important; font-size: 20px !important; }
+.icone-sacola:hover { color: var(--sf-gold-hi) !important; }
+.contador-sacola { background: var(--sf-gold) !important; color: var(--sf-black) !important; font-size: 12px !important; font-weight: 600 !important; }
+.aviso-sacola {
+  position: fixed; z-index: 1080; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 150%); transition: transform .25s;
+  background: var(--sf-black); color: var(--sf-cream); border: 1px solid var(--sf-gold-lo);
+  padding: 12px 18px; border-radius: 8px; max-width: calc(100% - 32px); font-size: 16px !important;
+}
+.aviso-sacola.visivel { transform: translate(-50%, 0); }
+.aviso-sacola a { color: var(--sf-gold-hi); margin-left: 6px; }
+.qtd-campo { width: 90px; }
+.bloco-pedido { background: #fff; border: 1px solid #e4ddcf; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+.bloco-pedido legend { float: none; width: auto; margin-bottom: 12px; }
+.opcao { border: 1px solid #e4ddcf; border-radius: 8px; padding: 10px 12px 10px 36px; margin-bottom: 8px; }
+.opcao:has(input:checked) { border-color: var(--sf-gold); background: #fbf7ee; }
+.item-sacola { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eee6d6; align-items: start; }
+.item-sacola img { width: 64px; height: 84px; object-fit: cover; border-radius: 6px; }
+.item-info { min-width: 0; }
+.item-nome { color: var(--sf-black); text-decoration: none; font-weight: 500 !important; }
+.item-qtd { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.item-qtd span { min-width: 20px; text-align: center; }
+.item-total { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nota-atacado { color: var(--sf-gold-text); }
+.resumo-valores { margin: 0 0 16px; }
+.resumo-valores div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.resumo-valores dd { margin: 0; font-variant-numeric: tabular-nums; }
+.resumo-valores .total { border-top: 1px solid #e4ddcf; margin-top: 6px; padding-top: 10px; font-weight: 600; }
+.resumo-valores .total dt, .resumo-valores .total dd { font-weight: 600 !important; }
+@media (min-width: 992px) { .resumo-pedido { position: sticky; top: 16px; } }
+.btn-outline-dark { font-size: 15px !important; }
+.form-check-input:checked { background-color: var(--sf-gold-text); border-color: var(--sf-gold-text); }
+.form-check-input:focus, .form-select:focus { border-color: var(--sf-gold); box-shadow: 0 0 0 .2rem rgba(212, 175, 95, .25); }

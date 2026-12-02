@@ -7,22 +7,24 @@
 
 Site da **Santana Fit**, loja de moda fitness feminina de Belém-PA (varejo e atacado). Trabalho real para uma cliente, feito para o meu portfólio.
 
-Em vez de carrinho de compras, cada produto tem o botão **Comprar pelo WhatsApp**, que abre a conversa com uma mensagem pronta contendo o nome da peça. É o jeito como a loja já vende hoje.
+A cliente monta a **sacola**, preenche nome, entrega e forma de pagamento em **Finalizar compra**, e o pedido completo (itens, tamanhos, total, preço de atacado e acréscimo do cartão) chega pronto no **WhatsApp** da loja. Não precisa de servidor nem de plataforma paga. Cada produto também tem o botão **Comprar pelo WhatsApp** direto.
 
 ## Páginas
 | Página | Arquivo | O que tem |
 |---|---|---|
 | Início | `index.html` | Carrossel, categorias e destaques |
-| Coleção | `shop.html` | 12 produtos com filtro por categoria |
-| Produto | `shop-single.html?p=...` | Foto, descrição e botão de WhatsApp |
+| Coleção | `shop.html` | 26 produtos com filtro por categoria |
+| Produto | `shop-single.html?p=...` | Galeria, preço, atacado, tamanho, tecido, sacola e WhatsApp |
+| Finalizar compra | `sacola.html` | Sacola, dados, entrega, pagamento e envio do pedido pelo WhatsApp |
 | Sobre | `about.html` | A loja, como atendemos, horários e política de troca |
 | Contato | `contact limpo.html` | WhatsApp, Instagram, local e horários |
 
 ## Como funciona
-- **Produtos:** ficam em `assets/js/produtos.js` (nome, categoria, foto e descrição). Para adicionar ou trocar uma peça, edite a lista e coloque a foto em `assets/img/produtos/`.
+- **Produtos:** ficam em `assets/js/produtos.js` (nome, categoria, preço de varejo e de atacado, tamanhos, tecido, descrição e fotos), importados da loja Offstore da Santana Fit. Para adicionar ou trocar uma peça, edite a lista e coloque a foto em `assets/img/produtos/`.
 - **Cores da marca:** variáveis no início de `assets/css/custom.css` (preto, dourado e off-white).
 - **WhatsApp:** número e mensagem em `assets/js/produtos.js` e nos botões das páginas.
-- **Modo demonstração:** com `demonstracao: true` em `assets/js/produtos.js`, o site mostra preços, tamanhos, cores, endereço, e-mail e depoimentos **de exemplo**, com uma faixa de aviso no topo. Ao receber os dados reais, troque os valores e mude para `false`.
+- **Sacola:** `assets/js/sacola.js`. Atacado a partir de 3 peças (pode misturar), +10% no crédito e +5% no débito, configurados em `produtos.js`. A sacola fica só no navegador da cliente.
+- **Modo demonstração:** com `demonstracao: true` em `assets/js/produtos.js`, o site mostra endereço, e-mail e depoimentos **de exemplo**, com uma faixa de aviso no topo. Ao receber os dados reais, troque os valores e mude para `false`.
 
 ## Estrutura
 ```
@@ -30,7 +32,7 @@ Em vez de carrinho de compras, cada produto tem o botão **Comprar pelo WhatsApp
 ├── index.html, shop.html, shop-single.html, about.html, contact limpo.html
 ├── assets/
 │   ├── css/    # bootstrap, template e custom.css (marca)
-│   ├── js/     # produtos.js (dados) e loja.js (filtro e página de produto)
+│   ├── js/     # produtos.js (dados), loja.js (páginas) e sacola.js (sacola e pedido)
 │   ├── img/    # imagens do template e logo; fotos reais em img/produtos/
 │   └── webfonts/
 ├── legado/     # primeira versão do site, feita do zero
@@ -51,8 +53,7 @@ Depois acesse `http://localhost:8000`. Para testar no celular, com o computador 
 HTML, CSS, JavaScript simples e Bootstrap 5.3.9. Base visual: template gratuito [Zay Shop](https://templatemo.com/tm-559-zay-shop), do TemplateMo, adaptado para a marca.
 
 ## Roteiro
-- [ ] Trocar as fotos provisórias pelas originais da loja
-- [ ] Trocar os dados de exemplo (preços, tamanhos, cores, endereço, e-mail, depoimentos) pelos reais e desligar o modo demonstração
+- [ ] Trocar os dados de exemplo (endereço, e-mail, depoimentos) pelos reais e desligar o modo demonstração
 - [ ] Publicar com GitHub Pages e domínio próprio
 - [ ] Meta tags para compartilhamento em redes sociais
 - [ ] Otimizar imagens (WebP) e remover arquivos não usados do template

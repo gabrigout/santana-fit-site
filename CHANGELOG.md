@@ -3,6 +3,18 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.4.0] - 2026-12-02
+
+### Adicionado
+- Os 26 produtos reais da loja Offstore, com preço de varejo e de atacado, tamanho, tecido e fotos.
+- Logo real no menu e como ícone da aba.
+- Galeria de fotos na página do produto.
+- Sacola e página Finalizar compra: dados, entrega, pagamento e observações, com envio do pedido completo pelo WhatsApp.
+- Preço de atacado automático a partir de 3 peças e acréscimo de cartão (+10% crédito, +5% débito).
+
+### Alterado
+- Modo demonstração agora cobre só endereço, e-mail e depoimentos.
+
 ## [0.3.0] - 2026-12-02
 
 ### Adicionado
