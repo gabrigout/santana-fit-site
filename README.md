@@ -2,60 +2,63 @@
 
 ![HTML](https://img.shields.io/badge/HTML5-e34f26?logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-1572b6?logo=css3&logoColor=white)
-![Responsivo](https://img.shields.io/badge/layout-responsivo-d4af5f)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952b3?logo=bootstrap&logoColor=white)
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-lightgrey)
 
-Site institucional da **Santana Fit**, loja de moda fitness feminina de Belém-PA, que vende no varejo e no atacado. O projeto é um trabalho real para uma cliente e faz parte do meu portfólio.
+Site da **Santana Fit**, loja de moda fitness feminina de Belém-PA (varejo e atacado). Trabalho real para uma cliente, feito para o meu portfólio.
 
-## Sobre o projeto
+Em vez de carrinho de compras, cada produto tem o botão **Comprar pelo WhatsApp**, que abre a conversa com uma mensagem pronta contendo o nome da peça. É o jeito como a loja já vende hoje.
 
-A loja divulgava horários, política de troca e produtos só por stories no Instagram. O site reúne tudo em uma página fixa, com acesso direto ao WhatsApp para pedidos.
+## Páginas
+| Página | Arquivo | O que tem |
+|---|---|---|
+| Início | `index.html` | Carrossel, categorias e destaques |
+| Coleção | `shop.html` | 12 produtos com filtro por categoria |
+| Produto | `shop-single.html?p=...` | Foto, descrição e botão de WhatsApp |
+| Sobre | `about.html` | A loja, como atendemos, horários e política de troca |
+| Contato | `contact limpo.html` | WhatsApp, Instagram, local e horários |
 
-**Decisões de design**
-- Identidade preto e dourado, retirada da logo e dos materiais da marca.
-- Layout pensado primeiro para celular, onde a maior parte dos clientes chega pelo Instagram.
-- Tipografia: Cormorant Garamond nos títulos e Jost no texto.
-- Sem frameworks nem dependências: HTML e CSS puros, carregamento leve.
-
-## Funcionalidades
-- Apresentação da loja e da forma de atendimento
-- Galeria da coleção
-- Horário de atendimento e política de troca
-- Botões de contato por WhatsApp e link para o Instagram
-- Navegação fixa no topo e rolagem suave entre seções
+## Como funciona
+- **Produtos:** ficam em `assets/js/produtos.js` (nome, categoria, foto e descrição). Para adicionar ou trocar uma peça, edite a lista e coloque a foto em `assets/img/produtos/`.
+- **Cores da marca:** variáveis no início de `assets/css/custom.css` (preto, dourado e off-white).
+- **WhatsApp:** número e mensagem em `assets/js/produtos.js` e nos botões das páginas.
 
 ## Estrutura
-
 ```
 .
-├── index.html     # página única, com HTML e CSS
-├── img/           # logo e fotos da coleção
-├── CHANGELOG.md   # histórico de versões
+├── index.html, shop.html, shop-single.html, about.html, contact limpo.html
+├── assets/
+│   ├── css/    # bootstrap, template e custom.css (marca)
+│   ├── js/     # produtos.js (dados) e loja.js (filtro e página de produto)
+│   ├── img/    # imagens do template e logo; fotos reais em img/produtos/
+│   └── webfonts/
+├── legado/     # primeira versão do site, feita do zero
+├── CHANGELOG.md
 └── README.md
 ```
 
 ## Como rodar localmente
-
-Não precisa instalar nada. Abra o `index.html` no navegador, ou sirva a pasta com qualquer servidor estático:
+Não precisa instalar nada. Abra `index.html` no navegador, ou sirva a pasta:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Depois acesse `http://localhost:8000`.
+Depois acesse `http://localhost:8000`. Para testar no celular, com o computador e o celular na mesma rede Wi-Fi, abra `http://IP-DO-COMPUTADOR:8000`.
+
+## Tecnologias
+HTML, CSS, JavaScript simples e Bootstrap 5.3.9. Base visual: template gratuito [Zay Shop](https://templatemo.com/tm-559-zay-shop), do TemplateMo, adaptado para a marca.
 
 ## Roteiro
 - [ ] Trocar as fotos provisórias pelas originais da loja
+- [ ] Informar preços, tamanhos e cores de cada produto
 - [ ] Adicionar depoimentos reais de clientes
 - [ ] Publicar com GitHub Pages e domínio próprio
 - [ ] Meta tags para compartilhamento em redes sociais
-- [ ] Otimizar imagens (WebP)
-
-## Contato da loja
-WhatsApp: (91) 92008-1828 · Instagram: [@santanafitoficial](https://instagram.com/santanafitoficial)
+- [ ] Otimizar imagens (WebP) e remover arquivos não usados do template
 
 ## Autor
 Desenvolvido por [@gabrigout](https://github.com/gabrigout).
 
 ---
-As imagens e a marca pertencem à Santana Fit. O código está neste repositório para fins de portfólio.
+As imagens e a marca pertencem à Santana Fit. O template Zay Shop é de TemplateMo, com créditos mantidos no rodapé.
