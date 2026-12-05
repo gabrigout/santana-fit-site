@@ -3,6 +3,9 @@
   Produtos, preços e fotos vêm da loja Offstore da Santana Fit (santanafit.offstore.me), em dez/2026.
   Para adicionar ou trocar um produto, edite a lista e coloque as fotos em assets/img/produtos/.
   "preco" é o valor de varejo; "atacado" vale a partir de 3 peças (pode misturar o catálogo).
+  "cartaoOnlineAcrescimo": % a mais no cartão nas compras pelo site (cobre a taxa da InfinitePay,
+  4,20% no crédito à vista do link de pagamento, plano 1 dia útil). O Pix fica no preço normal.
+  Depois do "window.SANTANA =" o conteúdo precisa continuar sendo JSON válido (o servidor lê este arquivo).
 
   DEMONSTRAÇÃO
   Com "demonstracao: true", o site mostra endereço, e-mail e depoimentos de EXEMPLO (fictícios)
@@ -12,6 +15,7 @@ window.SANTANA = {
   "demonstracao": true,
   "whatsapp": "5591920081828",
   "atacadoMinimo": 3,
+  "cartaoOnlineAcrescimo": 4.4,
   "loja": {
     "tipo": "Loja física com provador e entrega em Belém e regiões",
     "endereco": "Rua dos Exemplos, 123, Sala 4 · Marco · Belém-PA",

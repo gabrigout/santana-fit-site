@@ -7,6 +7,12 @@
   var real = function (v) { return "R$ " + v.toFixed(2).replace(".", ","); };
   var foto = function (p, i) { return "assets/img/produtos/" + p.fotos[i || 0]; };
   var link = function (p) { return "shop-single.html?p=" + encodeURIComponent(p.id); };
+  // Pix x cartão nas compras pelo site: o preço do site é o do Pix; o cartão tem o acréscimo da taxa.
+  // A etiqueta mostra a diferença como desconto no Pix (ex.: cartão +4,4% = 4% OFF no Pix).
+  var acrCartao = Number(S.cartaoOnlineAcrescimo) || 0;
+  var precoCartao = function (v) { return Math.round(v * (1 + acrCartao / 100) * 100) / 100; };
+  var offPix = acrCartao ? Math.round(acrCartao / (100 + acrCartao) * 100) : 0;
+  var etiquetaPix = function () { var t = el("span", "tag-pix", offPix + "% OFF no Pix"); return t; };
   var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
   var linkWhatsApp = function (nome) {
@@ -40,8 +46,10 @@
     body.appendChild(nome);
     var precos = el("p", "cartao-precos");
     precos.appendChild(el("span", "cartao-preco", real(p.preco)));
-    if (p.atacado) precos.appendChild(el("span", "cartao-atacado", "Atacado " + real(p.atacado)));
+    if (offPix) precos.appendChild(etiquetaPix());
     body.appendChild(precos);
+    if (offPix) body.appendChild(el("p", "cartao-cartao", "ou " + real(precoCartao(p.preco)) + " no cartão"));
+    if (p.atacado) body.appendChild(el("p", "cartao-atacado", "Atacado " + real(p.atacado) + " (3+ peças)"));
     var acoes = el("div", "cartao-acoes");
     if (window.Sacola) acoes.appendChild(window.Sacola.botaoAdicionar(p));
     var wz = el("a", "cartao-whats"); wz.href = linkWhatsApp(p.nome); wz.target = "_blank"; wz.rel = "noopener";
@@ -131,6 +139,11 @@
     document.getElementById("produto-categoria").textContent = p.categoria;
     document.getElementById("produto-descricao").textContent = p.descricao;
     var pr = document.getElementById("produto-preco"); pr.textContent = real(p.preco); pr.hidden = false;
+    if (offPix) {
+      pr.appendChild(etiquetaPix());
+      var pc = el("p", "produto-cartao", "ou " + real(precoCartao(p.preco)) + " no cartão em até 12x");
+      pr.insertAdjacentElement("afterend", pc);
+    }
     var info = document.getElementById("produto-info");
     info.textContent = "";
     var linhas = [];
@@ -138,7 +151,7 @@
     if (p.tamanhos.length) linhas.push(["Tamanho", p.tamanhos.join(", ")]);
     if (p.tecido) linhas.push(["Tecido", p.tecido]);
     if (p.nota) linhas.push(["Observação", p.nota]);
-    linhas.push(["Pagamento", "Pix ou cartão em até 12x pelo site, ou dinheiro na entrega."]);
+    linhas.push(["Pagamento", "Pix pelo preço do site ou cartão em até 12x" + (S.cartaoOnlineAcrescimo ? " (cartão +" + String(S.cartaoOnlineAcrescimo).replace(".", ",") + "%)" : "") + ", ou dinheiro na entrega."]);
     linhas.push(["Entrega", "Belém e região, com frete pela distância a partir de R$ 3,00. Retirada na loja grátis."]);
     linhas.forEach(function (l) {
       var li = el("li"); li.appendChild(el("strong", null, l[0] + ": ")); li.appendChild(document.createTextNode(l[1])); info.appendChild(li);

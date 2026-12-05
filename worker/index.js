@@ -10,7 +10,8 @@
     SITE_URL              endereço público do site, para a volta depois do pagamento
     INFINITEPAY_API_KEY   (secreto, opcional) chave do Checkout. Só é necessária para cobrar
                           a taxa do cartão de quem paga no cartão (CARTAO_ACRESCIMO).
-    CARTAO_ACRESCIMO      (opcional) ex.: "4.6" = cartão 4,6% mais caro; o Pix fica no preço normal.
+    CARTAO_ACRESCIMO      (opcional) substitui o "cartaoOnlineAcrescimo" de assets/js/produtos.js.
+                          Ex.: "4.4" = cartão 4,4% mais caro; o Pix fica no preço normal.
                           Só vale com INFINITEPAY_API_KEY.
 
   Os preços nunca vêm do navegador: são lidos de assets/js/produtos.js e assets/data/frete.json.
@@ -125,7 +126,7 @@ async function checkout(request, env, url) {
 
   // Taxa do cartão (opção A): preço do cartão = preço + acréscimo; o Pix recebe o desconto equivalente.
   const chave = env.INFINITEPAY_API_KEY;
-  const acrescimo = chave ? Math.max(0, Math.min(15, Number(env.CARTAO_ACRESCIMO) || 0)) : 0;
+  const acrescimo = chave ? Math.max(0, Math.min(15, Number(env.CARTAO_ACRESCIMO) || Number(loja.cartaoOnlineAcrescimo) || 0)) : 0;
   const fator = 1 + acrescimo / 100;
 
   const items = ped.itens.map((i) => ({

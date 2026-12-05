@@ -329,3 +329,17 @@ section .border, .bg-white.border { border-color: var(--sf-line) !important; bor
 @media (min-width: 992px) { #templatemo_main_nav { margin-left: 2.5rem; } }
 #produto-detalhe.py-5 { padding-top: 0 !important; }
 @media (min-width: 992px) { #templatemo_main_nav > .navbar { margin-left: 2rem; gap: 6px; } }
+
+/* Etiqueta de desconto no Pix (diferença para o preço no cartão) */
+.tag-pix {
+  display: inline-block; vertical-align: middle; margin-left: 6px;
+  background: #2f7d4f; color: #fff !important;
+  font-family: var(--f-body); font-size: 10.5px !important; font-weight: 600 !important; font-style: normal;
+  letter-spacing: .06em; text-transform: uppercase; line-height: 1.2;
+  padding: 3px 7px; border-radius: 999px; white-space: nowrap;
+}
+#produto-preco .tag-pix { font-size: 12px !important; padding: 4px 9px; }
+.cartao-cartao { margin: -6px 0 2px; font-size: 12px !important; color: var(--sf-muted); }
+.produto-cartao { margin: 2px 0 6px; font-size: 14px !important; color: var(--sf-muted); }
+.cartao-precos { margin-bottom: 8px; }
+p.cartao-atacado { margin: 0 0 8px; }
