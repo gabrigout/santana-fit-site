@@ -3,6 +3,11 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.7.0] - 2026-12-05
+
+### Adicionado
+- Opção "Cartão de débito na maquininha" na sacola, para retirada ou entrega. O pedido vai para o WhatsApp da loja, que confirma se leva a maquininha. O link de pagamento da InfinitePay só aceita crédito e Pix, por isso o débito fica fora do pagamento online.
+
 ## [0.6.0] - 2026-12-05
 
 ### Adicionado
