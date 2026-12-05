@@ -3,6 +3,12 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.6.0] - 2026-12-05
+
+### Adicionado
+- Taxa do cartão nas compras pelo site: cartão +4,4% (cobre os 4,20% da InfinitePay no crédito à vista do link de pagamento); Pix pelo preço do site. Parcelado com juros por conta da cliente.
+- Sacola mostra o valor no cartão ao lado do total no Pix.
+
 ## [Não lançado] - pagamento online
 
 ### Adicionado

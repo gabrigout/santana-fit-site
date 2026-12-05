@@ -221,6 +221,13 @@
       else { var falta = S.atacadoMinimo - c.pecas; at.textContent = "Faltam " + falta + (falta === 1 ? " peça" : " peças") + " para o preço de atacado (pode misturar o catálogo)."; }
       document.getElementById("resumo-frete").textContent = f === undefined ? "Escolha a entrega" : f === null ? "A combinar" : f === 0 ? "Grátis" : real(f);
       document.getElementById("resumo-total").textContent = real(c.subtotal + (f || 0)) + (f === undefined || f === null ? " + frete" : "");
+      // Compra no cartão pelo site: mostra o valor com o acréscimo (o Pix fica no total acima)
+      var pct = Number(S.cartaoOnlineAcrescimo) || 0, linhaCartao = document.getElementById("linha-cartao");
+      if (linhaCartao) {
+        var mostra = pct > 0 && valor("pagamento") === "online" && f !== undefined && f !== null;
+        linhaCartao.hidden = !mostra;
+        if (mostra) document.getElementById("resumo-cartao").textContent = real(Math.round((c.subtotal + f) * (1 + pct / 100) * 100) / 100) + " à vista";
+      }
       var b = bairroEscolhido();
       if (notaFrete) {
         notaFrete.hidden = valor("entrega") !== "entrega" || !b;
@@ -302,6 +309,8 @@
     });
 
     blocoEndereco.hidden = true;
+    var pctTxt = String(Number(S.cartaoOnlineAcrescimo) || 0).replace(".", ",");
+    document.querySelectorAll(".pct-cartao").forEach(function (e) { e.textContent = e.textContent.charAt(0) === "(" ? "(+" + pctTxt + "%)" : "+" + pctTxt + "%"; });
     render();
     fetch("assets/data/frete.json").then(function (r) { return r.json(); }).then(function (d) {
       FRETE = d; preencherRegioes(); preencherBairros(); render();
