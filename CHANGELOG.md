@@ -8,6 +8,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ### Adicionado
 - Taxa do cartão nas compras pelo site: cartão +4,4% (cobre os 4,20% da InfinitePay no crédito à vista do link de pagamento); Pix pelo preço do site. Parcelado com juros por conta da cliente.
 - Sacola mostra o valor no cartão ao lado do total no Pix.
+- Etiqueta verde "4% OFF no Pix" nos cartões da coleção, na página do produto e na sacola, com o preço no cartão logo abaixo.
 
 ## [Não lançado] - pagamento online
 

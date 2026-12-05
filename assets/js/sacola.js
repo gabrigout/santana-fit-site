@@ -226,6 +226,8 @@
       if (linhaCartao) {
         var mostra = pct > 0 && valor("pagamento") === "online" && f !== undefined && f !== null;
         linhaCartao.hidden = !mostra;
+        var tagTotal = document.getElementById("tag-pix-total");
+        if (tagTotal) { tagTotal.hidden = !mostra; tagTotal.textContent = Math.round(pct / (100 + pct) * 100) + "% OFF no Pix"; }
         if (mostra) document.getElementById("resumo-cartao").textContent = real(Math.round((c.subtotal + f) * (1 + pct / 100) * 100) / 100) + " à vista";
       }
       var b = bairroEscolhido();
@@ -309,8 +311,8 @@
     });
 
     blocoEndereco.hidden = true;
-    var pctTxt = String(Number(S.cartaoOnlineAcrescimo) || 0).replace(".", ",");
-    document.querySelectorAll(".pct-cartao").forEach(function (e) { e.textContent = e.textContent.charAt(0) === "(" ? "(+" + pctTxt + "%)" : "+" + pctTxt + "%"; });
+    var pctNum = Number(S.cartaoOnlineAcrescimo) || 0, tagOpcao = document.getElementById("tag-pix-opcao");
+    if (tagOpcao) { if (pctNum) tagOpcao.textContent = Math.round(pctNum / (100 + pctNum) * 100) + "% OFF no Pix"; else tagOpcao.hidden = true; }
     render();
     fetch("assets/data/frete.json").then(function (r) { return r.json(); }).then(function (d) {
       FRETE = d; preencherRegioes(); preencherBairros(); render();
