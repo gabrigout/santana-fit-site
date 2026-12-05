@@ -143,7 +143,7 @@
       var b = bairroEscolhido();
       return b ? b.frete : undefined;
     }
-    function soWhats() { return valor("pagamento") === "dinheiro" || freteAtual() === null; }
+    function soWhats() { var pg = valor("pagamento"); return pg === "dinheiro" || pg === "maquininha" || freteAtual() === null; }
 
     // Monta as listas de cidade e bairro
     function preencherRegioes() {
@@ -180,7 +180,7 @@
         m.push("Endereço: " + valor("endereco") + (valor("numero") ? ", " + valor("numero") : "") + (valor("complemento") ? " - " + valor("complemento") : "") + (valor("cep") ? " - CEP " + valor("cep") : ""));
         if (valor("referencia")) m.push("Referência: " + valor("referencia"));
       }
-      m.push("*Pagamento:* " + (valor("pagamento") === "dinheiro" ? "Dinheiro" : "a combinar"));
+      m.push("*Pagamento:* " + (valor("pagamento") === "dinheiro" ? "Dinheiro" : valor("pagamento") === "maquininha" ? "Cartão de débito na maquininha (confirmar se a loja leva a maquininha na entrega)" : "a combinar"));
       if (valor("obs")) { m.push(""); m.push("*Observações:* " + valor("obs")); }
       return m.join("\n");
     }
