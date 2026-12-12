@@ -65,6 +65,7 @@ A Santana Fit vendia pelo Instagram e por uma loja genérica com pouca identidad
 - **Páginas**: `assets/js/loja.js` monta coleção, destaques e página de produto a partir desses dados.
 - **Sacola**: `assets/js/sacola.js` guarda os itens no navegador da cliente, calcula o atacado e o frete e envia o pedido para o pagamento (ou para o WhatsApp, se for em dinheiro).
 - **Frete**: `assets/data/frete.json` traz o valor de cada bairro, e o servidor usa a mesma tabela para conferir.
+- **Painel de gestão**: o site pode ler produtos, preços, estoque, fotos, textos, avisos e frete do painel [santana-fit-controle](https://github.com/gabrigout/santana-fit-controle), sem publicar nada no GitHub. Se o painel não responder, usa os arquivos deste repositório. Contrato e como ligar em [docs/painel.md](docs/painel.md).
 - **Pagamento**: `worker/index.js` cria o link na InfinitePay (`POST /api/checkout`) e confirma o pagamento (`POST /api/confirmar`). Na volta, `pedido.html` mostra a confirmação. Configuração em `wrangler.jsonc` e nas variáveis do Cloudflare (`INFINITEPAY_HANDLE`, `SITE_URL` e, opcionalmente, `INFINITEPAY_API_KEY` e `CARTAO_ACRESCIMO`).
 - **Visual**: cores e fontes em variáveis no topo de `assets/css/custom.css`.
 - **Modo demonstração**: com `demonstracao: true` em `produtos.js`, endereço, e-mail e depoimentos de exemplo aparecem com uma faixa de aviso.

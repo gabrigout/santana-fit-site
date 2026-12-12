@@ -2,8 +2,17 @@
   Santana Fit - servidor do site (Cloudflare Worker)
 
   O site continua sendo arquivos estáticos. Este Worker só responde em /api/*:
-    POST /api/checkout   confere a sacola (preços e frete) e cria o link de pagamento na InfinitePay
+    POST /api/checkout   confere a sacola (preços, estoque e frete) e cria o link de pagamento na InfinitePay
     POST /api/confirmar  pergunta à InfinitePay se um pedido foi pago
+    GET  /api/catalogo.js  entrega o catálogo (window.SANTANA): do painel, ou do assets/js/produtos.js
+    GET  /api/frete.json   entrega a tabela de frete: do painel, ou do assets/data/frete.json
+
+  Painel de gestão (santana-fit-controle): quando ligado, é ele quem manda no catálogo e no frete.
+  Contrato e como ligar: docs/painel.md. Sem o painel (ou se ele cair), o site usa os arquivos
+  estáticos do repositório e continua vendendo normalmente.
+    INTEGRACAO_TOKEN      (secreto) mesmo valor nos dois Workers; o painel recusa chamadas sem ele
+    PAINEL                (Service Binding) liga este Worker ao Worker santana-fit-controle
+    PAINEL_URL            (opcional, só para testes locais) endereço do painel quando não há binding
 
   Configuração (Cloudflare > Workers > santana-fit-site > Settings > Variables and Secrets):
     INFINITEPAY_HANDLE    InfiniteTag da loja, sem o "$" (fica em wrangler.jsonc)
@@ -14,7 +23,7 @@
                           Ex.: "4.4" = cartão 4,4% mais caro; o Pix fica no preço normal.
                           Só vale com INFINITEPAY_API_KEY.
 
-  Os preços nunca vêm do navegador: são lidos de assets/js/produtos.js e assets/data/frete.json.
+  Os preços nunca vêm do navegador: vêm do painel (ou dos arquivos assets/js/produtos.js e assets/data/frete.json).
 */
 
 const API_PADRAO = "https://api.checkout.infinitepay.io";
@@ -25,6 +34,8 @@ export default {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
+      if (request.method === "GET" && url.pathname === "/api/catalogo.js") return await entregarCatalogo(env, url);
+      if (request.method === "GET" && url.pathname === "/api/frete.json") return await entregarFrete(env, url);
       if (request.method !== "POST") return json({ erro: "Use POST." }, 405);
       if (url.pathname === "/api/checkout") return await checkout(request, env, url);
       if (url.pathname === "/api/confirmar") return await confirmar(request, env);
@@ -51,19 +62,95 @@ function falha(msg, status = 400) {
 
 const texto = (v, max = 120) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 
-// Lê os dados que o próprio site publica (a mesma fonte que a página usa)
-async function lerDados(env, origem) {
-  const [rp, rf] = await Promise.all([
-    env.ASSETS.fetch(new Request(origem + "/assets/js/produtos.js")),
-    env.ASSETS.fetch(new Request(origem + "/assets/data/frete.json")),
-  ]);
-  if (!rp.ok || !rf.ok) throw new Error("dados indisponíveis");
-  const js = await rp.text();
+// ---------- Dados: painel primeiro, arquivos do site como plano B ----------
+
+const CACHE_FRESCO_S = 60;      // o painel é consultado no máximo a cada 60 s
+const CACHE_ANTIGO_S = 86400;   // se o painel cair, vale a última resposta boa por até 1 dia
+
+async function chamarPainel(env, caminho) {
+  if (!env.INTEGRACAO_TOKEN) return null;
+  const init = { headers: { authorization: "Bearer " + env.INTEGRACAO_TOKEN, accept: "application/json" }, signal: AbortSignal.timeout(2500) };
+  try {
+    let r;
+    if (env.PAINEL) r = await env.PAINEL.fetch("https://painel" + caminho, init);
+    else if (env.PAINEL_URL) r = await fetch(String(env.PAINEL_URL).replace(/\/$/, "") + caminho, init);
+    else return null;
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+
+// Só entram produtos completos; um produto com defeito (ex.: sem foto) é descartado sozinho,
+// sem derrubar o catálogo inteiro. Se não sobrar nenhum, vale o plano B.
+function normalizarCatalogo(d) {
+  if (!d || typeof d !== "object" || !Array.isArray(d.produtos) || !Array.isArray(d.categorias)) return null;
+  const produtos = d.produtos.filter((p) =>
+    p && typeof p.id === "string" && typeof p.nome === "string" && typeof p.categoria === "string" &&
+    typeof p.preco === "number" && p.preco >= 0 && Array.isArray(p.fotos) && p.fotos.length > 0 && Array.isArray(p.tamanhos));
+  return produtos.length ? { ...d, produtos } : null;
+}
+const freteValido = (d) =>
+  d && typeof d === "object" && Array.isArray(d.regioes) && d.regioes.length > 0 &&
+  d.regioes.every((r) => r && typeof r.nome === "string" && Array.isArray(r.bairros));
+
+async function dadosDoPainel(env, tipo) {
+  const cache = caches.default;
+  const fresco = new Request("https://cache.interno/fresco/" + tipo);
+  const antigo = new Request("https://cache.interno/antigo/" + tipo);
+  const guardado = await cache.match(fresco);
+  if (guardado) return guardado.json();
+  const bruto = await chamarPainel(env, tipo === "catalogo" ? "/interno/catalogo" : "/interno/frete");
+  const novo = tipo === "catalogo" ? normalizarCatalogo(bruto) : freteValido(bruto) ? bruto : null;
+  if (novo) {
+    const corpo = JSON.stringify(novo);
+    const h = (s) => ({ "content-type": "application/json", "cache-control": "max-age=" + s });
+    await Promise.all([cache.put(fresco, new Response(corpo, { headers: h(CACHE_FRESCO_S) })), cache.put(antigo, new Response(corpo, { headers: h(CACHE_ANTIGO_S) }))]);
+    return novo;
+  }
+  const velho = await cache.match(antigo);
+  return velho ? velho.json() : null;
+}
+
+async function arquivoEstatico(env, origem, caminho) {
+  const r = await env.ASSETS.fetch(new Request(origem + caminho));
+  if (!r.ok) throw new Error("dados indisponíveis");
+  return r;
+}
+
+function lerCatalogoEstatico(js) {
   const ini = js.indexOf("{", js.indexOf("window.SANTANA"));
   const fim = js.lastIndexOf("}");
-  const loja = JSON.parse(js.slice(ini, fim + 1));
-  const frete = await rf.json();
+  return JSON.parse(js.slice(ini, fim + 1));
+}
+
+// Dados usados para conferir o pedido (a mesma fonte que as páginas recebem)
+async function lerDados(env, origem) {
+  const [painelLoja, painelFrete] = await Promise.all([dadosDoPainel(env, "catalogo"), dadosDoPainel(env, "frete")]);
+  const loja = painelLoja || lerCatalogoEstatico(await (await arquivoEstatico(env, origem, "/assets/js/produtos.js")).text());
+  const frete = painelFrete || (await (await arquivoEstatico(env, origem, "/assets/data/frete.json")).json());
   return { loja, frete };
+}
+
+const CABECALHO_DADOS = { "cache-control": "public, max-age=30", "x-content-type-options": "nosniff" };
+
+async function entregarCatalogo(env, url) {
+  const painel = await dadosDoPainel(env, "catalogo");
+  if (painel) {
+    return new Response("window.SANTANA = " + JSON.stringify(painel) + ";\n", {
+      headers: { ...CABECALHO_DADOS, "content-type": "application/javascript; charset=utf-8", "x-fonte": "painel" },
+    });
+  }
+  const r = await arquivoEstatico(env, url.origin, "/assets/js/produtos.js");
+  return new Response(await r.text(), { headers: { ...CABECALHO_DADOS, "content-type": "application/javascript; charset=utf-8", "x-fonte": "estatico" } });
+}
+
+async function entregarFrete(env, url) {
+  const painel = await dadosDoPainel(env, "frete");
+  if (painel) return new Response(JSON.stringify(painel), { headers: { ...CABECALHO_DADOS, "content-type": "application/json; charset=utf-8", "x-fonte": "painel" } });
+  const r = await arquivoEstatico(env, url.origin, "/assets/data/frete.json");
+  return new Response(await r.text(), { headers: { ...CABECALHO_DADOS, "content-type": "application/json; charset=utf-8", "x-fonte": "estatico" } });
 }
 
 function calcularPedido(corpo, loja, frete) {
@@ -78,6 +165,12 @@ function calcularPedido(corpo, loja, frete) {
     if (p.tamanhos && p.tamanhos.length) {
       if (!p.tamanhos.includes(tamanho)) tamanho = p.tamanhos.length === 1 ? p.tamanhos[0] : "";
       if (!tamanho) throw falha("Escolha o tamanho de " + p.nome + ".");
+    }
+    // Estoque (só confere quando o painel informa): esgotado, ou menos peças do que o pedido
+    if (p.esgotado === true) throw falha(p.nome + " esgotou. Tire da sacola ou chame a loja no WhatsApp.");
+    const restam = p.estoquePorTamanho && tamanho in p.estoquePorTamanho ? p.estoquePorTamanho[tamanho] : p.estoque;
+    if (typeof restam === "number" && qtd > restam) {
+      throw falha(restam > 0 ? "Restam só " + restam + " de " + p.nome + (tamanho ? " (tam. " + tamanho + ")" : "") + "." : p.nome + " esgotou. Tire da sacola ou chame a loja no WhatsApp.");
     }
     linhas.push({ p, qtd, tamanho });
   }
@@ -118,6 +211,7 @@ async function checkout(request, env, url) {
   try { corpo = await request.json(); } catch { throw falha("Pedido inválido."); }
 
   const { loja, frete } = await lerDados(env, url.origin);
+  if (loja.pausada === true) throw falha(texto(loja.mensagemPausa, 200) || "A loja está pausada por enquanto. Volte em breve ou chame no WhatsApp.", 503);
   const ped = calcularPedido(corpo, loja, frete);
   const nome = texto(corpo.cliente && corpo.cliente.nome, 80);
   const telefone = texto(corpo.cliente && corpo.cliente.telefone, 20).replace(/\D/g, "");

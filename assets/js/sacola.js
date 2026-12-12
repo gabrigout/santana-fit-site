@@ -66,7 +66,10 @@
   // ----- Componentes usados por loja.js -----
   function botaoAdicionar(p) {
     var b;
-    if (p.tamanhos.length > 1) {
+    if (p.esgotado) {
+      b = el("button", "btn btn-escuro btn-sm w-100", "Esgotado");
+      b.type = "button"; b.disabled = true;
+    } else if (p.tamanhos.length > 1) {
       b = el("a", "btn btn-escuro btn-sm w-100", "Escolher tamanho");
       b.href = "shop-single.html?p=" + encodeURIComponent(p.id);
     } else {
@@ -80,6 +83,7 @@
   }
 
   function formularioProduto(p) {
+    if (p.esgotado) return el("p", "col-12 produto-cartao", "Esgotado por enquanto. Toque no botão abaixo e avisamos quando chegar.");
     var f = el("form", "col-12 form-produto");
     var linha = el("div", "d-flex flex-wrap gap-3 align-items-end mb-3");
     var tam = null;
@@ -185,6 +189,12 @@
       return m.join("\n");
     }
 
+    // Loja pausada pelo painel: avisa e não deixa finalizar
+    var pausada = S.pausada === true;
+    if (pausada) {
+      var av = el("p", "nota-atacado mb-3", S.mensagemPausa || "A loja está pausada por enquanto. Volte em breve."); av.setAttribute("role", "alert");
+      btnPagar.parentNode.insertBefore(av, btnPagar);
+    }
     function render() {
       var itens = itensValidos();
       vazia.hidden = itens.length > 0; cheia.hidden = itens.length === 0;
@@ -239,6 +249,7 @@
       }
       var whats = soWhats();
       btnPagar.hidden = whats; botaoWhats.hidden = !whats;
+      btnPagar.disabled = pausada || undefined; botaoWhats.classList.toggle("disabled", pausada); botaoWhats.setAttribute("aria-disabled", pausada ? "true" : "false");
       botaoWhats.href = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(mensagem(c, f));
     }
 
@@ -275,14 +286,14 @@
 
     // Dinheiro (ou frete a combinar): pedido vai para o WhatsApp
     botaoWhats.addEventListener("click", function (e) {
-      if (errosValidacao()) { e.preventDefault(); return; }
+      if (pausada || errosValidacao()) { e.preventDefault(); return; }
       render();
       enviado.hidden = false;
     });
 
     // Pix ou cartão: o servidor confere tudo e devolve o link de pagamento da InfinitePay
     btnPagar.addEventListener("click", function () {
-      if (errosValidacao()) return;
+      if (pausada || errosValidacao()) return;
       var itens = itensValidos();
       var corpo = {
         itens: itens.map(function (i) { return { id: i.id, qtd: i.qtd, tamanho: i.tamanho || "" }; }),
@@ -314,7 +325,9 @@
     var pctNum = Number(S.cartaoOnlineAcrescimo) || 0, tagOpcao = document.getElementById("tag-pix-opcao");
     if (tagOpcao) { if (pctNum) tagOpcao.textContent = Math.round(pctNum / (100 + pctNum) * 100) + "% OFF no Pix"; else tagOpcao.hidden = true; }
     render();
-    fetch("assets/data/frete.json").then(function (r) { return r.json(); }).then(function (d) {
+    // Frete: o servidor entrega a tabela do painel; se não houver servidor, usa o arquivo do site
+    var buscarFrete = function (url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error("frete"); return r.json(); }); };
+    buscarFrete("api/frete.json").catch(function () { return buscarFrete("assets/data/frete.json"); }).then(function (d) {
       FRETE = d; preencherRegioes(); preencherBairros(); render();
     }).catch(function () {
       selRegiao.textContent = ""; var o = el("option", null, "Não carregou. Atualize a página."); o.value = ""; selRegiao.appendChild(o);

@@ -3,6 +3,19 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.8.0] - 2026-12-12
+
+### Adicionado
+- Preparação para o painel de gestão mandar no site (`docs/painel.md`): o servidor entrega `/api/catalogo.js` e `/api/frete.json` vindos do painel, com cache de 60 s, última cópia boa por 1 dia e plano B nos arquivos do repositório. Desligado até o painel ser ligado ao site.
+- Checkout usa o catálogo e o frete do painel para conferir preço, atacado, estoque e pausa.
+- Produto **esgotado** (ou sem estoque suficiente): bloqueia a compra e vira "Avise-me quando chegar" pelo WhatsApp.
+- **Loja pausada**: faixa vermelha no topo, checkout e WhatsApp desligados.
+- **Faixa de aviso** do topo, com data para acabar, controlada pelo painel.
+- Com a demonstração desligada, o site mostra endereço, e-mail e depoimentos reais enviados pelo painel.
+
+### Alterado
+- As páginas carregam `api/catalogo.js` e, sem servidor (ex.: `python3 -m http.server`), usam `assets/js/produtos.js` automaticamente.
+
 ## [0.7.0] - 2026-12-05
 
 ### Adicionado
