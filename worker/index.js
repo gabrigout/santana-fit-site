@@ -4,6 +4,7 @@
   O site continua sendo arquivos estáticos. Este Worker só responde em /api/*:
     POST /api/checkout   confere a sacola (preços, estoque e frete) e cria o link de pagamento na InfinitePay
     POST /api/confirmar  pergunta à InfinitePay se um pedido foi pago
+    POST /api/webhook/infinitepay  aviso da InfinitePay de que um pedido foi pago (sempre conferido com payment_check)
     GET  /api/catalogo.js  entrega o catálogo (window.SANTANA): do painel, ou do assets/js/produtos.js
     GET  /api/frete.json   entrega a tabela de frete: do painel, ou do assets/data/frete.json
 
@@ -13,6 +14,11 @@
     INTEGRACAO_TOKEN      (secreto) mesmo valor nos dois Workers; o painel recusa chamadas sem ele
     PAINEL                (Service Binding) liga este Worker ao Worker santana-fit-controle
     PAINEL_URL            (opcional, só para testes locais) endereço do painel quando não há binding
+    INFINITEPAY_WEBHOOK   (opcional) "1" manda a InfinitePay avisar /api/webhook/infinitepay quando o pedido for pago
+
+  Pedidos para o painel (F4): ao criar o link de pagamento o site avisa o painel (pedido.criado) e, quando o
+  pagamento é confirmado (volta da cliente ou webhook), avisa pedido.pago. O aviso nunca bloqueia a compra:
+  se o painel estiver fora, o site tenta de novo algumas vezes e segue. Contrato: santana-fit-controle/docs/integracao.md.
 
   Configuração (Cloudflare > Workers > santana-fit-site > Settings > Variables and Secrets):
     INFINITEPAY_HANDLE    InfiniteTag da loja, sem o "$" (fica em wrangler.jsonc)
@@ -30,15 +36,16 @@ const API_PADRAO = "https://api.checkout.infinitepay.io";
 const MAX_ITENS = 30;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
       if (request.method === "GET" && url.pathname === "/api/catalogo.js") return await entregarCatalogo(env, url);
       if (request.method === "GET" && url.pathname === "/api/frete.json") return await entregarFrete(env, url);
       if (request.method !== "POST") return json({ erro: "Use POST." }, 405);
-      if (url.pathname === "/api/checkout") return await checkout(request, env, url);
-      if (url.pathname === "/api/confirmar") return await confirmar(request, env);
+      if (url.pathname === "/api/checkout") return await checkout(request, env, url, ctx);
+      if (url.pathname === "/api/confirmar") return await confirmar(request, env, ctx);
+      if (url.pathname === "/api/webhook/infinitepay") return await webhook(request, env);
       return json({ erro: "Endereço não encontrado." }, 404);
     } catch (e) {
       return json({ erro: e.publico || "Não foi possível concluir agora. Tente de novo ou chame a loja no WhatsApp." }, e.status || 500);
@@ -80,6 +87,78 @@ async function chamarPainel(env, caminho) {
   } catch {
     return null;
   }
+}
+
+// ---------- Pedidos para o painel (F4) ----------
+
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Manda um evento de pedido ao painel (POST /interno/eventos). Tenta até 3 vezes (0 s, 1 s, 3 s):
+// o painel pode estar reiniciando, ou o "pago" pode chegar antes de o "criado" terminar de gravar (404).
+// Devolve true se o painel gravou (ou já tinha gravado) e false se não deu. Nunca lança erro:
+// o aviso ao painel não pode derrubar a compra da cliente.
+async function avisarPainel(env, evento) {
+  if (!env.INTEGRACAO_TOKEN || (!env.PAINEL && !env.PAINEL_URL)) return false;
+  const init = {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: "Bearer " + env.INTEGRACAO_TOKEN },
+    body: JSON.stringify(evento),
+  };
+  for (const pausa of [0, 1000, 3000]) {
+    if (pausa) await esperar(pausa);
+    try {
+      const sinal = { signal: AbortSignal.timeout(5000) };
+      const r = env.PAINEL
+        ? await env.PAINEL.fetch("https://painel/interno/eventos", { ...init, ...sinal })
+        : await fetch(String(env.PAINEL_URL).replace(/\/$/, "") + "/interno/eventos", { ...init, ...sinal });
+      if (r.ok) return true;
+      // 400, 401, 409...: repetir não adianta. 404 (falta o "criado") e 5xx podem melhorar.
+      if (r.status !== 404 && r.status < 500) {
+        console.log("painel recusou o evento", evento.tipo, evento.pedido.order_nsu, r.status, (await r.text()).slice(0, 200));
+        return false;
+      }
+    } catch {
+      // timeout ou painel fora do ar: tenta de novo
+    }
+  }
+  console.log("painel não recebeu o evento", evento.tipo, evento.pedido.order_nsu);
+  return false;
+}
+
+const metodoDoPainel = (captura) => (captura === "pix" ? "pix" : captura === "credit_card" ? "credito" : captura === "debit_card" ? "debito" : null);
+
+function eventoCriado(orderNsu, ped, cliente) {
+  const e = ped.entrega;
+  return {
+    id: "evt_" + orderNsu + "_criado",
+    tipo: "pedido.criado",
+    ocorrido_em: new Date().toISOString(),
+    pedido: {
+      order_nsu: orderNsu,
+      origem: "site",
+      atacado: ped.atacado,
+      itens: ped.itens.map((i) => ({ produto_id: i.id, nome: i.nome, variacao: i.tamanho || "Único", qtd: i.qtd, unit_centavos: i.unitCentavos })),
+      frete_centavos: e.freteCentavos,
+      total_centavos: ped.totalCentavos,
+      cliente: { nome: cliente.nome, whatsapp: cliente.telefone },
+      entrega:
+        e.tipo === "entrega"
+          ? { tipo: "entrega", regiao: e.regiao, bairro: e.bairro, endereco: e.endereco, numero: e.numero, complemento: e.complemento, referencia: e.referencia, cep: e.cep }
+          : { tipo: "retirada" },
+    },
+  };
+}
+
+// Evento curto: só o número do pedido e o pagamento (o site não guarda o pedido; o painel já tem).
+function eventoPago(orderNsu, pg) {
+  const pagamento = { parcelas: pg.parcelas || 1 };
+  if (pg.metodo) pagamento.metodo = pg.metodo;
+  if (pg.transaction_nsu) pagamento.transaction_nsu = pg.transaction_nsu;
+  if (pg.slug) pagamento.slug = pg.slug;
+  if (pg.comprovante_url && /^https:\/\//.test(pg.comprovante_url)) pagamento.comprovante_url = pg.comprovante_url;
+  const pedido = { order_nsu: orderNsu, pagamento };
+  if (pg.valorCentavos > 0) pedido.total_centavos = pg.valorCentavos;
+  return { id: "evt_" + orderNsu + "_pago", tipo: "pedido.pago", ocorrido_em: new Date().toISOString(), pedido };
 }
 
 // Só entram produtos completos; um produto com defeito (ex.: sem foto) é descartado sozinho,
@@ -204,7 +283,7 @@ function calcularPedido(corpo, loja, frete) {
   return { itens, pecas, atacado, entrega, subtotalCentavos, totalCentavos: subtotalCentavos + entrega.freteCentavos };
 }
 
-async function checkout(request, env, url) {
+async function checkout(request, env, url, ctx) {
   const handle = texto(env.INFINITEPAY_HANDLE, 60).replace(/^\$/, "");
   if (!handle && !env.INFINITEPAY_API_KEY) throw falha("Pagamento online ainda não configurado. Chame a loja no WhatsApp.", 503);
   let corpo;
@@ -242,6 +321,8 @@ async function checkout(request, env, url) {
     customer: { name: nome, phone_number: "+" + (telefone.startsWith("55") && telefone.length > 11 ? telefone : "55" + telefone) },
   };
   if (handle) payload.handle = handle;
+  // A InfinitePay avisa o site assim que o pagamento é confirmado, mesmo que a cliente não volte para /pedido.
+  if (env.INFINITEPAY_WEBHOOK === "1") payload.webhook_url = site + "/api/webhook/infinitepay";
   if (ped.entrega.tipo === "entrega") {
     payload.address = {
       cep: ped.entrega.cep || undefined, street: ped.entrega.endereco, number: ped.entrega.numero || "s/n",
@@ -266,6 +347,10 @@ async function checkout(request, env, url) {
     throw falha("O pagamento online está indisponível agora. Tente de novo em instantes ou chame a loja no WhatsApp.", 502);
   }
 
+  // Avisa o painel sem segurar a resposta da cliente (não concluído até ela pagar).
+  const aviso = avisarPainel(env, eventoCriado(orderNsu, ped, { nome, telefone }));
+  if (ctx && ctx.waitUntil) ctx.waitUntil(aviso);
+
   return json({
     link,
     pedido: {
@@ -276,15 +361,14 @@ async function checkout(request, env, url) {
   });
 }
 
-async function confirmar(request, env) {
-  let c;
-  try { c = await request.json(); } catch { throw falha("Consulta inválida."); }
+// Pergunta à InfinitePay se o pedido foi pago (payment_check). Usado pela volta da cliente e pelo webhook.
+async function consultarPagamento(env, dados) {
   const handle = texto(env.INFINITEPAY_HANDLE, 60).replace(/^\$/, "");
   const corpo = {
     handle,
-    order_nsu: texto(c.order_nsu, 80),
-    transaction_nsu: texto(c.transaction_nsu, 80),
-    slug: texto(c.slug, 80),
+    order_nsu: texto(dados.order_nsu, 80),
+    transaction_nsu: texto(dados.transaction_nsu, 80),
+    slug: texto(dados.slug, 80),
   };
   if (!corpo.order_nsu || !corpo.slug) throw falha("Faltam dados do pagamento.");
   const headers = { "content-type": "application/json" };
@@ -294,10 +378,49 @@ async function confirmar(request, env) {
   let resp = null;
   try { resp = await r.json(); } catch { resp = null; }
   if (!resp) throw falha("Não foi possível confirmar agora. Tente de novo em instantes.", 502);
-  return json({
+  return {
     pago: resp.success === true && resp.paid === true,
     valorCentavos: Number(resp.paid_amount || resp.amount) || null,
     parcelas: Number(resp.installments) || null,
-    metodo: resp.capture_method === "pix" ? "Pix" : resp.capture_method === "credit_card" ? "Cartão de crédito" : null,
+    captura: resp.capture_method || null,
+    corpo,
+  };
+}
+
+async function confirmar(request, env, ctx) {
+  let c;
+  try { c = await request.json(); } catch { throw falha("Consulta inválida."); }
+  const r = await consultarPagamento(env, c);
+  if (r.pago) {
+    const aviso = avisarPainel(env, eventoPago(r.corpo.order_nsu, {
+      metodo: metodoDoPainel(r.captura), parcelas: r.parcelas, valorCentavos: r.valorCentavos,
+      transaction_nsu: r.corpo.transaction_nsu, slug: r.corpo.slug,
+    }));
+    if (ctx && ctx.waitUntil) ctx.waitUntil(aviso);
+  }
+  return json({
+    pago: r.pago,
+    valorCentavos: r.valorCentavos,
+    parcelas: r.parcelas,
+    metodo: r.captura === "pix" ? "Pix" : r.captura === "credit_card" ? "Cartão de crédito" : null,
   });
+}
+
+// Webhook da InfinitePay. Não é assinado: nada do que vem no corpo é aceito sem conferir com o payment_check.
+// Responde 200 quando o painel gravou (ou o painel não está ligado) e 400 quando não deu, para a InfinitePay repetir.
+async function webhook(request, env) {
+  let c;
+  try { c = await request.json(); } catch { return json({ success: false, message: "Corpo inválido." }, 400); }
+  try {
+    const r = await consultarPagamento(env, { order_nsu: c.order_nsu, transaction_nsu: c.transaction_nsu, slug: c.invoice_slug || c.slug });
+    if (!r.pago) return json({ success: false, message: "Pagamento não confirmado." }, 400);
+    if (!env.PAINEL && !env.PAINEL_URL) return json({ success: true, message: null });
+    const gravou = await avisarPainel(env, eventoPago(r.corpo.order_nsu, {
+      metodo: metodoDoPainel(r.captura || c.capture_method), parcelas: r.parcelas || Number(c.installments) || 1, valorCentavos: r.valorCentavos || Number(c.paid_amount) || null,
+      transaction_nsu: r.corpo.transaction_nsu, slug: r.corpo.slug, comprovante_url: texto(c.receipt_url, 300),
+    }));
+    return gravou ? json({ success: true, message: null }) : json({ success: false, message: "Painel indisponível. Tente de novo." }, 400);
+  } catch (e) {
+    return json({ success: false, message: e.publico || "Não foi possível conferir." }, 400);
+  }
 }

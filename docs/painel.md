@@ -106,8 +106,22 @@ Regra de cobrança de hoje (o painel pode editar): até 500 m grátis; 500 m a 1
 - O site **não confia** em nada que venha do navegador: preço, atacado, frete, estoque e pausa são sempre conferidos no servidor.
 - `/api/catalogo.js` é público (é o mesmo catálogo que a cliente vê); não coloque nele nada que não possa ser visto (custo, margem, e-mail de cliente).
 
+## Pedidos do site no painel (F4)
+
+O site avisa o painel de cada pedido em `POST /interno/eventos` (mesmo token). Contrato completo, respostas e garantias: [santana-fit-controle/docs/integracao.md](https://github.com/gabrigout/santana-fit-controle/blob/main/docs/integracao.md).
+
+| Quando | Evento | O que o painel faz |
+|---|---|---|
+| link de pagamento criado (`/api/checkout`) | `pedido.criado` (pedido inteiro) | pedido em "Não concluídos", fora das vendas e do estoque |
+| pagamento confirmado (`/api/confirmar` ou webhook) | `pedido.pago` (só número e pagamento) | vira venda paga e baixa o estoque |
+
+- `id` do evento: `evt_<order_nsu>_criado` e `evt_<order_nsu>_pago`. A volta da cliente e o webhook mandam o mesmo id: o segundo é ignorado.
+- Cada aviso tenta até 3 vezes. Se o painel não gravar, o site registra no log (`painel não recebeu o evento`) e a compra segue.
+- **Webhook da InfinitePay** (`POST /api/webhook/infinitepay`): confere com o `payment_check` antes de avisar o painel. Para a InfinitePay chamar o webhook, defina a variável `INFINITEPAY_WEBHOOK` com `1` (o site passa a mandar `webhook_url` ao criar o link). Faça um pagamento real de teste depois de ligar.
+- Estorno e cancelamento ainda são feitos no painel (o site não recebe esses avisos da InfinitePay).
+
 ## Próximos passos (ainda não feitos)
 
 - **Fotos enviadas pelo painel** (R2): o site serviria `/fotos/<arquivo>` pedindo ao painel.
 - **Promoções por bairro, categoria ou produto**, aplicadas no checkout.
-- **Pedidos do site entrando no painel** (`/interno/eventos`, plano F4 em `santana-fit-controle/docs/integracao.md`).
+- **Fila durável** para avisos que o painel não gravou (hoje: 3 tentativas e, no webhook, a repetição da própria InfinitePay).
