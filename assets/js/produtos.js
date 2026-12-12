@@ -1,6 +1,8 @@
 /*
   Santana Fit - dados do site
-  Produtos, preços e fotos vêm da loja Offstore da Santana Fit (santanafit.offstore.me), em dez/2026.
+  BASE FICTÍCIA: todos os produtos, preços e fotos deste arquivo são de EXEMPLO (as fotos são imagens
+  geradas, em assets/img/produtos/). Os dados reais da loja entram pelo painel de gestão.
+  O catálogo real da loja antiga (Offstore) continua no histórico do Git (commit c30a191).
   Para adicionar ou trocar um produto, edite a lista e coloque as fotos em assets/img/produtos/.
   "preco" é o valor de varejo; "atacado" vale a partir de 3 peças (pode misturar o catálogo).
   "cartaoOnlineAcrescimo": % a mais no cartão nas compras pelo site (cobre a taxa da InfinitePay,
@@ -22,20 +24,7 @@ window.SANTANA = {
     "email": "contato@santanafit.com.br",
     "pagamento": "Pix ou cartão em até 12x pelo site, ou dinheiro na entrega"
   },
-  "depoimentos": [
-    {
-      "nome": "Juliana",
-      "texto": "O conjunto veste muito bem e não fica transparente no agachamento. Já comprei a segunda cor."
-    },
-    {
-      "nome": "Renata",
-      "texto": "Pedi pelo WhatsApp de manhã e recebi no mesmo dia. Atendimento super atencioso."
-    },
-    {
-      "nome": "Camila",
-      "texto": "Comprei no atacado para a minha loja e as peças chegaram todas revisadas. Recomendo."
-    }
-  ],
+  "depoimentos": [],
   "categorias": [
     "Conjunto short",
     "Conjunto legging",
@@ -49,355 +38,217 @@ window.SANTANA = {
   ],
   "produtos": [
     {
-      "id": "conjunto-aliny",
-      "nome": "Conjunto Aliny",
+      "id": "exemplo-conjunto-aurora",
+      "nome": "Conjunto Aurora",
       "categoria": "Conjunto short",
-      "preco": 44.99,
-      "atacado": 39.99,
+      "preco": 59.9,
+      "atacado": 54.9,
       "tamanhos": [
         "Único"
       ],
-      "tecido": "Suplex",
-      "descricao": "Short e top em suplex.",
-      "fotos": ["conjunto-aliny-1.webp", "conjunto-aliny-3.webp"],
-      "destaque": false
+      "descricao": "Conjunto de exemplo com short e top.",
+      "fotos": [
+        "exemplo-conjunto-aurora-1.webp",
+        "exemplo-conjunto-aurora-2.webp"
+      ],
+      "destaque": true,
+      "tecido": "Suplex"
     },
     {
-      "id": "conjunto-joy",
-      "nome": "Conjunto Joy",
+      "id": "exemplo-conjunto-brisa",
+      "nome": "Conjunto Brisa",
       "categoria": "Conjunto short",
-      "preco": 61.99,
-      "atacado": 56.99,
+      "preco": 64.9,
+      "atacado": 59.9,
       "tamanhos": [
         "Único"
       ],
-      "tecido": "Suplex",
-      "descricao": "Conjunto de short e top em suplex.",
-      "fotos": ["conjunto-joy-1.webp", "conjunto-joy-3.webp"],
-      "destaque": true
-    },
-    {
-      "id": "conjunto-lily",
-      "nome": "Conjunto Lily",
-      "categoria": "Conjunto short",
-      "preco": 69.99,
-      "atacado": 65.99,
-      "tamanhos": [
-        "Único"
+      "descricao": "Conjunto de exemplo com short e regata.",
+      "fotos": [
+        "exemplo-conjunto-brisa-1.webp",
+        "exemplo-conjunto-brisa-2.webp"
       ],
-      "tecido": "Suplex",
-      "descricao": "Conjunto de short e regata em suplex.",
-      "fotos": ["conjunto-lily-1.webp", "conjunto-lily-3.webp"],
-      "destaque": false
+      "destaque": false,
+      "tecido": "Suplex"
     },
     {
-      "id": "conjunto-marcia-bicolor",
-      "nome": "Conjunto Márcia bicolor",
-      "categoria": "Conjunto short",
-      "preco": 66.99,
-      "atacado": 61.99,
-      "tamanhos": [
-        "Único"
-      ],
-      "tecido": "Suplex",
-      "descricao": "Conjunto bicolor em suplex grosso.",
-      "fotos": ["conjunto-marcia-bicolor-1.webp", "conjunto-marcia-bicolor-3.webp"],
-      "destaque": true
-    },
-    {
-      "id": "conjunto-sandy",
-      "nome": "Conjunto Sandy",
-      "categoria": "Conjunto short",
-      "preco": 66.99,
-      "atacado": 61.99,
-      "tamanhos": [
-        "Único"
-      ],
-      "tecido": "Suplex",
-      "descricao": "Conjunto com bojo, em suplex grosso.",
-      "fotos": ["conjunto-sandy-1.webp", "conjunto-sandy-3.webp"],
-      "destaque": false
-    },
-    {
-      "id": "conjunto-legging-luciana",
-      "nome": "Conjunto legging Luciana",
+      "id": "exemplo-conjunto-celeste",
+      "nome": "Conjunto Celeste",
       "categoria": "Conjunto legging",
-      "preco": 69.99,
-      "atacado": 64.99,
+      "preco": 79.9,
+      "atacado": 74.9,
       "tamanhos": [
         "Único"
       ],
-      "tecido": "Suplex",
-      "descricao": "Legging e top em suplex.",
-      "fotos": ["conjunto-legging-luciana-1.webp", "conjunto-legging-luciana-3.webp"],
-      "destaque": false
+      "descricao": "Conjunto de exemplo com legging e top.",
+      "fotos": [
+        "exemplo-conjunto-celeste-1.webp",
+        "exemplo-conjunto-celeste-2.webp"
+      ],
+      "destaque": true,
+      "tecido": "Suplex"
     },
     {
-      "id": "conjunto-legging-vies",
-      "nome": "Conjunto legging viés",
+      "id": "exemplo-conjunto-dalia",
+      "nome": "Conjunto Dália",
       "categoria": "Conjunto legging",
-      "preco": 74.99,
-      "atacado": 69.99,
+      "preco": 84.9,
+      "atacado": 79.9,
       "tamanhos": [
         "Único"
       ],
-      "tecido": "Suplex",
-      "descricao": "Conjunto de legging e top com acabamento em viés, em suplex.",
-      "fotos": ["conjunto-legging-vies-1.webp", "conjunto-legging-vies-3.webp"],
-      "destaque": true
+      "descricao": "Conjunto de exemplo com legging e top.",
+      "fotos": [
+        "exemplo-conjunto-dalia-1.webp"
+      ],
+      "destaque": false,
+      "tecido": "Suplex"
     },
     {
-      "id": "camiseta",
-      "nome": "Camiseta",
+      "id": "exemplo-camiseta-eva",
+      "nome": "Camiseta Eva",
       "categoria": "Camisetas",
-      "preco": 44.99,
-      "atacado": 39.99,
+      "preco": 44.9,
+      "atacado": 39.9,
       "tamanhos": [
         "Único"
       ],
-      "tecido": "Suplex",
-      "descricao": "Camiseta regata com bolso (modelo Taty), em suplex.",
-      "fotos": ["camiseta-1.webp", "camiseta-3.webp"],
-      "destaque": false
+      "descricao": "Camiseta de exemplo.",
+      "fotos": [
+        "exemplo-camiseta-eva-1.webp"
+      ],
+      "destaque": false,
+      "tecido": "Suplex"
     },
     {
-      "id": "camiseta-dryfit",
-      "nome": "Camiseta Dryfit",
+      "id": "exemplo-camiseta-flora",
+      "nome": "Camiseta Flora",
       "categoria": "Camisetas",
-      "preco": 54.99,
-      "atacado": 49.99,
+      "preco": 49.9,
+      "atacado": 44.9,
       "tamanhos": [
         "P",
         "M",
         "G"
       ],
-      "tecido": "Poliamida",
-      "descricao": "Camisa dryfit importada, em poliamida.",
-      "fotos": ["camiseta-dryfit-1.webp"],
-      "destaque": false
-    },
-    {
-      "id": "camiseta-suanny",
-      "nome": "Camiseta Suanny",
-      "categoria": "Camisetas",
-      "preco": 39.99,
-      "atacado": 35.99,
-      "tamanhos": [
-        "Único"
+      "descricao": "Camiseta de exemplo em dryfit.",
+      "fotos": [
+        "exemplo-camiseta-flora-1.webp"
       ],
-      "tecido": "Suplex",
-      "descricao": "Camiseta em suplex.",
-      "fotos": ["camiseta-suanny-1.webp", "camiseta-suanny-3.webp"],
-      "destaque": false
+      "destaque": false,
+      "tecido": "Dryfit"
     },
     {
-      "id": "camiseta-tule",
-      "nome": "Camiseta Tule",
-      "categoria": "Camisetas",
-      "preco": 34.99,
-      "atacado": 31.99,
-      "tamanhos": [
-        "Único"
-      ],
-      "tecido": "Tule",
-      "descricao": "Camiseta em tule.",
-      "fotos": ["camiseta-tule-1.webp", "camiseta-tule-3.webp"],
-      "destaque": false
-    },
-    {
-      "id": "macacao-flair-cris",
-      "nome": "Macacão Flair Cris",
+      "id": "exemplo-macacao-gaia",
+      "nome": "Macacão Gaia",
       "categoria": "Macacão longo",
-      "preco": 79.99,
-      "atacado": 74.99,
+      "preco": 89.9,
+      "atacado": 84.9,
       "tamanhos": [
         "Único"
       ],
-      "tecido": "Poliamida",
-      "descricao": "Macacão flair (pantalona) em poliamida.",
-      "nota": "Somente na cor preta.",
-      "fotos": ["macacao-flair-cris-1.webp"],
-      "destaque": false
-    },
-    {
-      "id": "macacao-kaila",
-      "nome": "Macacão Kaila",
-      "categoria": "Macacão longo",
-      "preco": 59.99,
-      "atacado": 54.99,
-      "tamanhos": [
-        "Único"
+      "descricao": "Macacão de exemplo.",
+      "fotos": [
+        "exemplo-macacao-gaia-1.webp",
+        "exemplo-macacao-gaia-2.webp"
       ],
-      "tecido": "Poliamida",
-      "descricao": "Macacão canelado importado, em poliamida.",
-      "fotos": ["macacao-kaila-1.webp", "macacao-kaila-3.webp"],
-      "destaque": false
+      "destaque": true,
+      "tecido": "Poliamida"
     },
     {
-      "id": "calca-legging-canelado",
-      "nome": "Calça legging Canelado",
+      "id": "exemplo-calca-iris",
+      "nome": "Calça Íris",
       "categoria": "Calça legging",
-      "preco": 49.99,
-      "atacado": 44.99,
+      "preco": 69.9,
+      "atacado": 64.9,
       "tamanhos": [
         "Único"
       ],
-      "tecido": "Canelado",
-      "descricao": "Legging canelada premium.",
-      "fotos": ["calca-legging-canelado-1.webp", "calca-legging-canelado-3.webp"],
-      "destaque": false
+      "descricao": "Calça legging de exemplo.",
+      "fotos": [
+        "exemplo-calca-iris-1.webp"
+      ],
+      "destaque": false,
+      "tecido": "Canelado"
     },
     {
-      "id": "jaqueta-fitness-gringa",
-      "nome": "Jaqueta fitness gringa",
+      "id": "exemplo-jaqueta-jade",
+      "nome": "Jaqueta Jade",
       "categoria": "Jaquetas",
-      "preco": 49.99,
-      "atacado": 44.99,
+      "preco": 74.9,
+      "atacado": 69.9,
       "tamanhos": [
         "P",
         "M",
         "G"
       ],
-      "tecido": "Dryfit",
-      "descricao": "Jaqueta fitness em poliamida (tecido dryfit).",
-      "fotos": ["jaqueta-fitness-gringa-1.webp"],
-      "destaque": false
+      "descricao": "Jaqueta de exemplo.",
+      "fotos": [
+        "exemplo-jaqueta-jade-1.webp"
+      ],
+      "destaque": false,
+      "tecido": "Dryfit"
     },
     {
-      "id": "short-duplos-corrida",
-      "nome": "Short duplos corrida",
+      "id": "exemplo-short-luna",
+      "nome": "Short Luna",
       "categoria": "Short",
-      "preco": 45.99,
-      "atacado": 44.99,
+      "preco": 39.9,
+      "atacado": 34.9,
+      "tamanhos": [
+        "Único"
+      ],
+      "descricao": "Short de exemplo.",
+      "fotos": [
+        "exemplo-short-luna-1.webp"
+      ],
+      "destaque": false,
+      "tecido": "Suplex"
+    },
+    {
+      "id": "exemplo-short-mare",
+      "nome": "Short Maré",
+      "categoria": "Short",
+      "preco": 42.9,
+      "atacado": 37.9,
       "tamanhos": [
         "M",
         "G"
       ],
-      "tecido": "Tactel e poliamida",
-      "descricao": "Short duplo de corrida, em tactel e poliamida.",
-      "fotos": ["short-duplos-corrida-1.webp", "short-duplos-corrida-3.webp"],
-      "destaque": false
-    },
-    {
-      "id": "short-pedal-yasmin",
-      "nome": "Short pedal Yasmin",
-      "categoria": "Short",
-      "preco": 49.99,
-      "atacado": 44.99,
-      "tamanhos": [
-        "Único"
+      "descricao": "Short de exemplo para corrida.",
+      "fotos": [
+        "exemplo-short-mare-1.webp"
       ],
-      "tecido": "Suplex",
-      "descricao": "Short pedal em suplex.",
-      "fotos": ["short-pedal-yasmin-1.webp", "short-pedal-yasmin-3.webp"],
-      "destaque": false
+      "destaque": false,
+      "tecido": "Tactel"
     },
     {
-      "id": "short-pedal-plus",
-      "nome": "Short pedal plus",
-      "categoria": "Short",
-      "preco": 45.99,
-      "atacado": 39.99,
-      "tamanhos": [
-        "42 a 46"
-      ],
-      "tecido": "Suplex",
-      "descricao": "Bermuda plus size com bolso (modelo Simone), em suplex.",
-      "fotos": ["short-pedal-plus-1.webp", "short-pedal-plus-2.webp"],
-      "destaque": false
-    },
-    {
-      "id": "shortinho",
-      "nome": "Shortinho",
-      "categoria": "Short",
-      "preco": 27.99,
-      "atacado": 24.99,
-      "tamanhos": [
-        "Único"
-      ],
-      "tecido": "Suplex",
-      "descricao": "Shortinho em suplex.",
-      "fotos": ["shortinho-1.webp"],
-      "destaque": false
-    },
-    {
-      "id": "top-cynthia",
-      "nome": "Top Cynthia",
+      "id": "exemplo-top-nara",
+      "nome": "Top Nara",
       "categoria": "Top",
-      "preco": 38.99,
-      "atacado": 34.99,
+      "preco": 34.9,
+      "atacado": 29.9,
       "tamanhos": [
         "Único"
       ],
-      "tecido": "Suplex",
-      "descricao": "Top em suplex.",
-      "fotos": ["top-cynthia-1.webp"],
-      "destaque": false
+      "descricao": "Top de exemplo.",
+      "fotos": [
+        "exemplo-top-nara-1.webp"
+      ],
+      "destaque": false,
+      "tecido": "Suplex"
     },
     {
-      "id": "body-splash-belkit",
-      "nome": "Body Splash belkit ousadia",
+      "id": "exemplo-bodysplash-opala",
+      "nome": "Body splash Opala",
       "categoria": "Perfumaria",
-      "preco": 27.99,
-      "atacado": 24.99,
+      "preco": 29.9,
+      "atacado": 26.9,
       "tamanhos": [],
-      "descricao": "Fragrância sofisticada, suave, frutal e com glitter. Body splash 200 ml.",
-      "fotos": ["body-splash-belkit-1.webp"],
-      "destaque": false
-    },
-    {
-      "id": "bodysplash-destemida",
-      "nome": "Bodysplash belkit Destemida",
-      "categoria": "Perfumaria",
-      "preco": 27.99,
-      "atacado": 24.99,
-      "tamanhos": [],
-      "descricao": "Fragrância sofisticada, suave, frutal e com glitter. Body splash 200 ml.",
-      "fotos": ["bodysplash-destemida-1.webp"],
-      "destaque": false
-    },
-    {
-      "id": "bodysplash-belkit-cereja-e-avela",
-      "nome": "Bodysplash belkit cereja e avelã",
-      "categoria": "Perfumaria",
-      "preco": 27.99,
-      "atacado": 24.99,
-      "tamanhos": [],
-      "descricao": "Fragrância sofisticada, suave, frutal e com glitter. Body splash 200 ml.",
-      "fotos": ["bodysplash-belkit-cereja-e-avela-1.webp"],
-      "destaque": false
-    },
-    {
-      "id": "bodysplash-webe-212",
-      "nome": "Bodysplash we'be 212",
-      "categoria": "Perfumaria",
-      "preco": 27.99,
-      "atacado": 24.99,
-      "tamanhos": [],
-      "descricao": "Fragrância sofisticada, moderna, discreta. Body splash 200 ml.",
-      "fotos": ["bodysplash-webe-212-1.webp"],
-      "destaque": false
-    },
-    {
-      "id": "bodysplash-webe-velvet-secrets",
-      "nome": "Bodysplash we'be Velvet Secrets",
-      "categoria": "Perfumaria",
-      "preco": 27.99,
-      "atacado": 24.99,
-      "tamanhos": [],
-      "descricao": "Fragrância floral, sensual e marcante. Body splash 200 ml.",
-      "fotos": ["bodysplash-webe-velvet-secrets-1.webp"],
-      "destaque": false
-    },
-    {
-      "id": "bodysplash-webe-jadore",
-      "nome": "Bodysplash we'be j'adore",
-      "categoria": "Perfumaria",
-      "preco": 27.99,
-      "atacado": 24.99,
-      "tamanhos": [],
-      "descricao": "Fragrância elegante, suave e minimalista. Body splash 200 ml.",
-      "fotos": ["bodysplash-webe-jadore-1.webp"],
+      "descricao": "Fragrância de exemplo. Body splash 200 ml.",
+      "fotos": [
+        "exemplo-bodysplash-opala-1.webp"
+      ],
       "destaque": false
     }
   ]

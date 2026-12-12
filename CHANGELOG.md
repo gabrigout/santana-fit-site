@@ -11,6 +11,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Cada aviso tenta até 3 vezes (0 s, 1 s, 3 s) e usa o mesmo `id` por pedido e passo (`evt_<pedido>_criado`, `evt_<pedido>_pago`), então webhook e volta da cliente nunca contam o pagamento duas vezes.
 
 ### Alterado
+- **Base de dados fictícia:** o catálogo de `assets/js/produtos.js` passa a ter 13 produtos de exemplo, com preços e fotos de exemplo (imagens geradas em `assets/img/produtos/`, marcadas "Imagem de exemplo"), e sem depoimentos. As páginas de início e sobre usam essas fotos. O catálogo real da loja antiga continua no histórico do Git (commit `c30a191`).
 - Service Binding `PAINEL` ligado no `wrangler.jsonc`: o catálogo e o frete passam a vir do painel (`x-fonte: painel`) assim que o `INTEGRACAO_TOKEN` existir nos dois Workers.
 - O aviso ao painel nunca bloqueia a compra: se o painel estiver fora, o checkout segue normalmente.
 

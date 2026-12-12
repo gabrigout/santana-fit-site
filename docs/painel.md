@@ -59,7 +59,7 @@ Cabeçalho obrigatório: `Authorization: Bearer <INTEGRACAO_TOKEN>`. Resposta: J
       "tamanhos": ["Único"],          // lista; [] se não houver escolha
       "tecido": "Suplex",             // opcional
       "descricao": "...",
-      "fotos": ["conjunto-aliny-1.webp"],   // pelo menos 1; hoje em assets/img/produtos/
+      "fotos": ["exemplo-conjunto-aurora-1.webp"],   // pelo menos 1; hoje em assets/img/produtos/
       "destaque": false,              // aparece na página inicial (até 3)
       "esgotado": false,              // opcional; true bloqueia a compra e mostra "Esgotado"
       "estoque": 5,                   // opcional; número total, confere no checkout
