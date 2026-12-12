@@ -16,5 +16,8 @@
     // Endereço público do site, usado na volta depois do pagamento.
     "SITE_URL": "https://santana-fit-site.santanafit.workers.dev"
   },
+  // Painel de gestão (santana-fit-controle): descomente quando o painel já estiver publicado e
+  // INTEGRACAO_TOKEN existir nos dois Workers. Passo a passo em docs/painel.md.
+  // "services": [{ "binding": "PAINEL", "service": "santana-fit-controle" }],
   "observability": { "enabled": true }
 }

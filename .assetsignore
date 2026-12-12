@@ -12,3 +12,6 @@ worker
 wrangler.jsonc
 package.json
 package-lock.json
+
+# Documentação do repositório (não faz parte do site)
+docs

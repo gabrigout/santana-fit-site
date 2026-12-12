@@ -21,9 +21,12 @@
   };
   var botaoWhatsApp = function (p, cls) {
     var a = el("a", "btn btn-success " + (cls || ""));
-    a.href = linkWhatsApp(p.nome); a.target = "_blank"; a.rel = "noopener";
+    a.href = p.esgotado
+      ? "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent("Olá! O produto *" + p.nome + "* está esgotado no site. Me avise quando voltar?")
+      : linkWhatsApp(p.nome);
+    a.target = "_blank"; a.rel = "noopener";
     a.innerHTML = '<i class="fab fa-whatsapp me-1"></i> ';
-    a.appendChild(document.createTextNode("Comprar pelo WhatsApp"));
+    a.appendChild(document.createTextNode(p.esgotado ? "Avise-me quando chegar" : "Comprar pelo WhatsApp"));
     return a;
   };
 
@@ -34,9 +37,10 @@
   var cartao = function (p, colClass) {
     var col = el("div", colClass + " produto");
     col.setAttribute("data-cat", p.categoria);
-    var card = el("div", "cartao h-100");
+    var card = el("div", "cartao h-100" + (p.esgotado ? " esgotado" : ""));
     var a = el("a"); a.href = link(p);
     a.className = "cartao-foto";
+    if (p.esgotado) a.appendChild(el("span", "tag-esgotado", "Esgotado"));
     var img = el("img", "foto-produto");
     img.src = foto(p); img.alt = p.nome; img.loading = "lazy";
     a.appendChild(img); card.appendChild(a);
@@ -52,26 +56,37 @@
     if (p.atacado) body.appendChild(el("p", "cartao-atacado", "Atacado " + real(p.atacado) + " (3+ peças)"));
     var acoes = el("div", "cartao-acoes");
     if (window.Sacola) acoes.appendChild(window.Sacola.botaoAdicionar(p));
-    var wz = el("a", "cartao-whats"); wz.href = linkWhatsApp(p.nome); wz.target = "_blank"; wz.rel = "noopener";
-    wz.innerHTML = '<i class="fab fa-whatsapp"></i> '; wz.appendChild(document.createTextNode("Pedir pelo WhatsApp"));
+    var wz = el("a", "cartao-whats"); wz.href = p.esgotado ? "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent("Olá! O produto *" + p.nome + "* está esgotado no site. Me avise quando voltar?") : linkWhatsApp(p.nome); wz.target = "_blank"; wz.rel = "noopener";
+    wz.innerHTML = '<i class="fab fa-whatsapp"></i> '; wz.appendChild(document.createTextNode(p.esgotado ? "Avise-me quando chegar" : "Pedir pelo WhatsApp"));
     acoes.appendChild(wz);
     body.appendChild(acoes);
     card.appendChild(body); col.appendChild(card);
     return col;
   };
 
-  // Modo demonstração: faixa de aviso e dados de exemplo
-  if (demo) {
-    var aviso = el("div", "aviso-demo", "Versão de demonstração: endereço, e-mail e depoimentos são exemplos.");
-    aviso.setAttribute("role", "note");
-    document.body.insertBefore(aviso, document.body.firstChild);
-    document.querySelectorAll(".rodape-endereco").forEach(function (e) { e.textContent = S.loja.endereco; });
+  // Faixas do topo, controladas pelo painel (aviso da loja, loja pausada) ou pelo modo demonstração
+  var faixa = function (cls, txt) {
+    var f = el("div", cls, txt); f.setAttribute("role", "note");
+    document.body.insertBefore(f, document.body.firstChild);
+  };
+  if (S.aviso && S.aviso.texto && (!S.aviso.ate || Date.now() < Date.parse(S.aviso.ate))) faixa("faixa-aviso", S.aviso.texto);
+  if (S.pausada === true) faixa("faixa-aviso faixa-pausa", S.mensagemPausa || "A loja está pausada por enquanto. Volte em breve.");
+
+  // Modo demonstração: faixa de aviso e dados de exemplo. Com a demonstração desligada,
+  // endereço, e-mail e depoimentos reais (enviados pelo painel) aparecem sem a faixa.
+  if (demo || S.demonstracao === false) {
+    if (demo) faixa("aviso-demo", "Versão de demonstração: endereço, e-mail e depoimentos são exemplos.");
+    var L = S.loja || {};
+    if (L.endereco) document.querySelectorAll(".rodape-endereco").forEach(function (e) { e.textContent = L.endereco; });
     var end = document.getElementById("contato-endereco");
-    if (end) { end.textContent = ""; end.appendChild(document.createTextNode(S.loja.endereco)); end.appendChild(el("br")); end.appendChild(document.createTextNode(S.loja.tipo + ".")); }
-    var em = document.getElementById("contato-email"); if (em) { em.textContent = S.loja.email; em.hidden = false; }
-    var sl = document.getElementById("sobre-loja"); if (sl) { sl.textContent = S.loja.tipo + "."; sl.hidden = false; }
+    if (end && L.endereco) {
+      end.textContent = ""; end.appendChild(document.createTextNode(L.endereco));
+      if (L.tipo) { end.appendChild(el("br")); end.appendChild(document.createTextNode(L.tipo + ".")); }
+    }
+    var em = document.getElementById("contato-email"); if (em && L.email) { em.textContent = L.email; em.hidden = false; }
+    var sl = document.getElementById("sobre-loja"); if (sl && L.tipo) { sl.textContent = L.tipo + "."; sl.hidden = false; }
     var dep = document.getElementById("lista-depoimentos");
-    if (dep && S.depoimentos.length) {
+    if (dep && (S.depoimentos || []).length) {
       S.depoimentos.forEach(function (d) {
         var col = el("div", "col-md-4"), fig = el("figure", "h-100 p-4 border bg-white mb-0");
         fig.appendChild(el("blockquote", "mb-3", "“" + d.texto + "”"));
