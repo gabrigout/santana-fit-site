@@ -3,6 +3,11 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.9.0] - 2026-12-12
+
+### Adicionado
+- O site avisa o painel de cada pedido (`POST /interno/eventos`): `pedido.criado` ao gerar o link de pagamento e `pedido.pago` quando a InfinitePay confirma. O aviso roda depois da resposta, com tempo limite e uma nova tentativa, e nunca atrasa nem derruba a venda. Sem o token e a ligação com o painel, nada é enviado (sem efeito até o painel ser ligado).
+
 ## [0.8.0] - 2026-12-12
 
 ### Adicionado

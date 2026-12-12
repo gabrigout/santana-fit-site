@@ -99,6 +99,21 @@ Mesmo formato de `assets/data/frete.json`:
 
 Regra de cobrança de hoje (o painel pode editar): até 500 m grátis; 500 m a 1 km R$ 3,00; +R$ 1,30 por km até 10 km; +R$ 0,90 de 11 a 20 km; +R$ 0,80 acima de 20 km; Mosqueiro a combinar.
 
+## `POST /interno/eventos` (site → painel)
+
+O site avisa o painel de cada pedido. O formato completo está em `santana-fit-controle/docs/integracao.md`.
+
+| Quando | Evento | Código |
+|---|---|---|
+| o link de pagamento foi criado | `pedido.criado` (itens, frete, total do Pix, cliente, entrega) | `checkout` |
+| a InfinitePay confirmou o pagamento | `pedido.pago` (valor pago, método, parcelas, comprovante) | `confirmar` |
+
+- O `id` é `evt_<order_nsu>_criado` ou `evt_<order_nsu>_pago`, então o mesmo aviso repetido não faz nada de novo no painel.
+- O aviso roda **depois** de responder à cliente (`ctx.waitUntil`), com tempo limite de 3 s e uma nova tentativa se o painel responder 5xx ou não responder. Se falhar, só vai para o log: **a venda nunca espera nem cai por causa do painel**.
+- O `pedido.pago` só sai quando a InfinitePay confirma e o número do pedido tem o formato do site (`SF-AAAAMMDD-xxxxxxxx`).
+- Sem `INTEGRACAO_TOKEN` e sem a ligação com o painel, nada é enviado.
+- Ainda não existe: fila de reenvio (um aviso que falhar duas vezes se perde; o painel mostra o pedido pelo `criado`, e a dona pode marcar "Pagou por fora"), webhook da InfinitePay, `pedido.estornado` e `pedido.cancelado`.
+
 ## Segurança
 
 - A chamada vai de Worker para Worker, dentro da Cloudflare, sem passar pela internet pública nem pelo Cloudflare Access. O painel só responde com o `INTEGRACAO_TOKEN` correto.
@@ -110,4 +125,4 @@ Regra de cobrança de hoje (o painel pode editar): até 500 m grátis; 500 m a 1
 
 - **Fotos enviadas pelo painel** (R2): o site serviria `/fotos/<arquivo>` pedindo ao painel.
 - **Promoções por bairro, categoria ou produto**, aplicadas no checkout.
-- **Pedidos do site entrando no painel** (`/interno/eventos`, plano F4 em `santana-fit-controle/docs/integracao.md`).
+- **Fila de reenvio** dos avisos que falharem, webhook da InfinitePay e os eventos de estorno e cancelamento.
