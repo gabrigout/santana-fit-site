@@ -3,6 +3,17 @@
 Todas as mudanças relevantes deste projeto ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Não lançado] - pedidos do site no painel
+
+### Adicionado
+- O site **avisa o painel** de cada pedido (F4): `pedido.criado` quando o link de pagamento é criado e `pedido.pago` quando o pagamento é confirmado, pela volta da cliente (`/api/confirmar`) ou pelo novo **webhook** da InfinitePay (`/api/webhook/infinitepay`). Pedido que a cliente começa e não paga fica em "Não concluídos" no painel; o pago baixa o estoque.
+- O webhook não é assinado, então o site só aceita depois de conferir com o `payment_check`; responde 400 quando o painel não gravou, para a InfinitePay repetir. O envio do `webhook_url` no link fica desligado até `INFINITEPAY_WEBHOOK=1`.
+- Cada aviso tenta até 3 vezes (0 s, 1 s, 3 s) e usa o mesmo `id` por pedido e passo (`evt_<pedido>_criado`, `evt_<pedido>_pago`), então webhook e volta da cliente nunca contam o pagamento duas vezes.
+
+### Alterado
+- Service Binding `PAINEL` ligado no `wrangler.jsonc`: o catálogo e o frete passam a vir do painel (`x-fonte: painel`) assim que o `INTEGRACAO_TOKEN` existir nos dois Workers.
+- O aviso ao painel nunca bloqueia a compra: se o painel estiver fora, o checkout segue normalmente.
+
 ## [0.8.0] - 2026-12-12
 
 ### Adicionado
