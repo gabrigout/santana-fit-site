@@ -362,3 +362,90 @@ p.cartao-atacado { margin: 0 0 8px; }
   padding: 5px 10px; border-radius: 999px;
 }
 .btn.disabled, .btn:disabled { opacity: .5; pointer-events: none; }
+
+/* =====================================================================
+   Estilo editorial (inspirado em um modelo de loja: cartões com moldura
+   fina, selos redondos, títulos espaçados, rodapé claro). Só layout:
+   cores, fotos e textos são da Santana Fit.
+   ===================================================================== */
+
+/* Títulos de seção: maiúsculas espaçadas e um traço dourado */
+section .text-center > div > h1.h1,
+section .text-center > div > h2.h1 {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem) !important;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 500 !important;
+}
+section .text-center > div > h1.h1::after,
+section .text-center > div > h2.h1::after {
+  content: ""; display: block; width: 44px; height: 1px; background: var(--sf-gold); margin: 14px auto 0;
+}
+
+/* Links com seta, no lugar de botões em alguns pontos */
+.link-seta {
+  font-size: 12.5px !important; letter-spacing: .14em; text-transform: uppercase; font-weight: 600 !important;
+  color: var(--sf-ink); text-decoration: none; border-bottom: 1px solid var(--sf-gold); padding-bottom: 3px;
+}
+.link-seta::after { content: " \203A"; }
+.link-seta:hover { color: var(--sf-gold-deep); }
+
+/* Hero: foto em círculo com anel duplo dourado */
+.foto-hero {
+  aspect-ratio: 1 / 1; max-width: 460px; max-height: none !important; margin: 0 auto; display: block;
+  border-radius: 50% !important; outline: 1px solid var(--sf-gold); outline-offset: 10px;
+}
+@media (max-width: 991.98px) { .foto-hero { max-width: 300px; outline-offset: 8px; } }
+
+/* Mosaico de cartões */
+.mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; position: relative; }
+.mosaico-col { display: grid; gap: 28px; position: relative; }
+.m-bloco { position: relative; text-align: center; }
+.m-escuro { background: var(--sf-ink); padding: 14px; }
+.m-moldura { border: 1px solid var(--sf-gold); padding: 44px 24px; display: grid; justify-items: center; gap: 16px; }
+.m-titulo { font-family: var(--f-display); font-size: clamp(1.5rem, 2.6vw, 2rem) !important; color: var(--sf-gold-light) !important; font-weight: 500 !important; margin: 0; }
+.m-traco { width: 44px; height: 1px; background: var(--sf-gold); }
+.m-escuro .link-seta { color: var(--sf-gold-light); border-color: var(--sf-gold); }
+.m-cartao { background: var(--sf-white); border: 1px solid var(--sf-ink); padding: 14px 14px 26px; outline: 1px solid var(--sf-ink); outline-offset: -8px; }
+.m-foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 18px; }
+.m-foto-alta { aspect-ratio: 3 / 4; }
+.m-script { font-family: var(--f-display); font-style: italic; font-size: 1.5rem !important; color: var(--sf-gold-deep); margin: 0 0 12px; }
+.m-titulo-claro { font-family: var(--f-display); font-size: 1.35rem !important; letter-spacing: .22em; text-transform: uppercase; font-weight: 500 !important; margin: 4px 0 4px; }
+.m-sub { font-size: 12.5px !important; letter-spacing: .08em; color: var(--sf-muted); margin: 0 0 14px; }
+.m-selo {
+  position: absolute; z-index: 2; width: 104px; height: 104px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--f-display); font-size: .95rem !important; font-weight: 600 !important; letter-spacing: .08em; text-transform: uppercase; line-height: 1.15;
+}
+.m-selo small { font-family: var(--f-body); font-size: 9.5px !important; letter-spacing: .06em; text-transform: none; margin-top: 4px; padding: 0 10px; font-weight: 500 !important; }
+.m-selo-escuro { background: var(--sf-ink); color: var(--sf-gold-light); box-shadow: inset 0 0 0 4px var(--sf-ink), inset 0 0 0 5px var(--sf-gold); }
+.m-cartao > .m-selo { top: 26px; left: 26px; width: 112px; height: 112px; }
+.m-selo-grande { width: 140px; height: 140px; font-size: 1.4rem !important; right: -18px; top: 38%; }
+.m-selo-grande small { font-size: 11px !important; }
+@media (max-width: 767.98px) {
+  .mosaico { grid-template-columns: 1fr; }
+  .m-selo-grande { right: 10px; top: auto; bottom: -26px; width: 112px; height: 112px; font-size: 1.15rem !important; }
+}
+
+/* Categorias em círculo com fio fino */
+.cat-img { aspect-ratio: 1 / 1; border-radius: 50% !important; outline: 1px solid var(--sf-gold); outline-offset: 8px; }
+
+/* Cartões de produto com moldura fina */
+.cartao { border: 1px solid var(--sf-ink) !important; border-radius: 2px !important; box-shadow: none; }
+.cartao-foto { border-bottom: 1px solid var(--sf-line); }
+.cartao-nome { letter-spacing: .02em; }
+
+/* Rodapé claro (champanhe), com a faixa preta de direitos embaixo */
+#tempaltemo_footer { background: #efe3cc !important; border-top: 1px solid var(--sf-gold) !important; }
+#tempaltemo_footer h2, #tempaltemo_footer h2.logo {
+  color: var(--sf-ink) !important; font-size: 1.05rem !important; letter-spacing: .2em; text-transform: uppercase; border-color: rgba(14, 12, 9, .2) !important;
+}
+#tempaltemo_footer li, #tempaltemo_footer a { color: var(--sf-text) !important; }
+#tempaltemo_footer a:hover { color: var(--sf-gold-deep) !important; }
+#tempaltemo_footer .border-light { border-color: rgba(14, 12, 9, .2) !important; }
+#tempaltemo_footer .footer-icons li { border-color: var(--sf-ink) !important; }
+#tempaltemo_footer .footer-icons li:hover { background: var(--sf-ink); }
+#tempaltemo_footer .footer-icons li:hover i { color: var(--sf-gold-light) !important; }
+#tempaltemo_footer .text-light, #tempaltemo_footer .row.text-light { color: var(--sf-text) !important; }
+#tempaltemo_footer .bg-black { background: var(--sf-ink) !important; }
+#tempaltemo_footer .bg-black p, #tempaltemo_footer .bg-black a { color: rgba(243, 236, 224, .7) !important; }
